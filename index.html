@@ -1490,20 +1490,7 @@ main.v4 .q-angklung.shake .t2{animation:kTube .12s linear .04s 7}
     </div>
   </section>
 
-  <!-- E · HADIAH: amplop, kartu rekening ditarik keluar -->
-  <section class="q-sec q-gift">
-    <p class="k-lab rv">Tanda Kasih</p>
-    <h2 class="k-h2 rv">Wedding Gift</h2>
-    <p class="k-lead rv">Doa restu Anda adalah karunia yang sangat berarti bagi kami. Namun jika ingin memberikan tanda kasih, Anda dapat mengirimkannya melalui:</p>
-    <div class="q-envwrap">
-      <button type="button" class="q-sawer" id="sawerBtn" aria-label="Ketuk untuk nyawer"><img class="q-env rv q-drop" loading="lazy" src="assets/v5/envelope.webp" alt="" aria-hidden="true" draggable="false"></button>
-      <p class="q-sawer-hint" aria-hidden="true">ketuk amplop untuk <i>nyawer</i></p>
-      <div class="q-gifts" id="gifts"></div>
-    </div>
-    <p class="q-sawer-note rv"><b>Saweran</b> adalah tradisi Sunda: menabur koin, beras koneng, dan permen sebagai doa agar rumah tangga kedua mempelai berlimpah rezeki dan manis sepanjang hidup.</p>
-  </section>
-
-  <!-- G · PENUTUP: kartu lengkung + cap, rangkaian rebah di kakinya, kartu keluarga -->
+<!-- G · PENUTUP: kartu lengkung + cap, rangkaian rebah di kakinya, kartu keluarga -->
   <section class="q-sec q-close">
     <div class="q-doves rv" aria-hidden="true"><img class="d1" src="assets/v10/dove15.webp" alt="" loading="lazy" draggable="false"><img class="d2" src="assets/v10/dove7.webp" alt="" loading="lazy" draggable="false"></div>
     <div class="q-closewrap">
@@ -2301,7 +2288,7 @@ const toast = msg => { const t = $('#toast'); t.textContent = msg; t.classList.a
 
 /* wedding gift: kartu rekening & QRIS dari CONFIG.gift */
 (() => {
-  const g = CONFIG.gift || { accounts: [] }, box = $('#gifts');
+  const g = CONFIG.gift || { accounts: [] }, box = $('#gifts'); if (!box) return;
   g.accounts.forEach((a, i) => {
     const has = !!a.number, el = document.createElement('div');
     el.className = 'k-bank rv'; el.style.setProperty('--rd', (i * .12) + 's');
