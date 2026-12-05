@@ -1301,13 +1301,13 @@ main.v4 .q-sw.candy{width:16px;height:8px;margin:-4px;border-radius:4px;backgrou
 @media (prefers-reduced-motion:reduce){main.v4 .q-janur,main.v4 .q-sawer-hint{animation:none!important}}
 
 /* ===== v10 · latar cat air & aksen per section ===== */
-main.v4 #hero{background:url(assets/wc/hero.webp) center top/100% 100% no-repeat}
-main.v4 .q-ayat{background:url(assets/wc/ayat.webp) center/100% 100% no-repeat}
-main.v4 .q-couple{background:url(assets/wc/mempelai.webp) center/100% 100% no-repeat}
-main.v4 .q-event{background:url(assets/wc/acara.webp) center top/100% 100% no-repeat!important;background-blend-mode:normal!important}
+main.v4 #hero{background:url(assets/r/hero.jpg) center top/100% 100% no-repeat}
+main.v4 .q-ayat{background:url(assets/r/ayat.jpg) center/100% 100% no-repeat}
+main.v4 .q-couple{background:url(assets/r/mempelai.jpg) center/100% 100% no-repeat}
+main.v4 .q-event{background:url(assets/r/acara.jpg) center top/100% 100% no-repeat!important;background-blend-mode:normal!important}
 main.v4 .q-gift{background:url(assets/wc/gift.webp) center/100% 100% no-repeat!important}
-main.v4 .q-close{background:url(assets/wc/penutup.webp) center/100% 100% no-repeat}
-main.v4 .q-rsvp{background:url(assets/wc/rsvp.webp) center/100% 100% no-repeat}
+main.v4 .q-close{background:url(assets/r/penutup.jpg) center/100% 100% no-repeat}
+main.v4 .q-rsvp{background:url(assets/r/rsvp.jpg) center/100% 100% no-repeat}
 /* payung geulis berputar pelan di pojok bidang acara */
 main.v4 .q-payung{position:absolute!important;z-index:1!important;right:-70px;top:250px;width:190px;height:190px;opacity:.92;filter:drop-shadow(4px 10px 10px rgba(30,40,70,.3));pointer-events:none}
 main.v4 .q-payung-spin{transform-origin:0 0;animation:kSpin 38s linear infinite}
@@ -1342,6 +1342,23 @@ main.v4 .q-angklung.shake .t2{animation:kTube .12s linear .04s 7}
 @keyframes kShake{0%,100%{transform:none}10%,50%,90%{transform:translateX(-4px) rotate(-4deg)}30%,70%{transform:translateX(4px) rotate(4deg)}}
 @keyframes kTube{50%{transform:translateY(-3px)}}
 @media (prefers-reduced-motion:reduce){main.v4 .q-payung-spin,main.v4 .q-rings img,main.v4 .q-doves img{animation:none!important}}
+
+/* ===== v11 · aset nyata + performa ===== */
+main.v4 .q-mead .m-body{animation:none!important}
+main.v4 .q-mead .m-fringe{transform-origin:50% 72%;animation:kFringe 5s ease-in-out -.7s infinite}
+main.v4 .q-angklung-img{display:block;width:54px;height:auto;filter:drop-shadow(3px 6px 5px rgba(70,50,30,.25))}
+main.v4 .q-angklung.shake .q-angklung-img{animation:kShake .9s ease-out;transform-origin:50% 100%}
+/* gerak dikurangi: yang tetap hidup hanya daun tepi, bunga potret, janur, hitung mundur */
+main.v4 .q-house,main.v4 .q-lay-close,main.v4 .q-rings img,main.v4 .q-hint,main.v4 .q-angklung span,main.v4 .q-cd>div:last-child small{animation:none!important}
+main.v4 .q-cres-b{animation:none!important}
+/* bayangan ringan: filter drop-shadow pada elemen bergerak diganti tanpa filter */
+main.v4 .q-mead img,main.v4 .q-cres,main.v4 .q-corner,main.v4 .q-janur{filter:none!important}
+/* animasi berhenti saat section di luar layar */
+main.v4>section:not(.inview) *,main.v4>section:not(.inview)::before,main.v4>section:not(.inview)::after{animation-play-state:paused!important}
+/* latar section baru dimuat saat mendekati layar */
+main.v4>section:not(.bgon){background-image:none!important}
+#stage:has(#cover.gone)::after{display:none}
+main.v4:not(.live){content-visibility:hidden}
 </style>
 </head>
 <body class="locked">
@@ -1350,7 +1367,7 @@ main.v4 .q-angklung.shake .t2{animation:kTube .12s linear .04s 7}
 
 <svg id="defs" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"></svg>
 
-<audio id="bgm" src="assets/music.mp3" loop preload="auto"></audio>
+<audio id="bgm" src="assets/music.mp3" loop preload="none"></audio>
 <button class="music" id="musicBtn" type="button" aria-label="Jeda musik" aria-pressed="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path class="ic-on" d="M9 17.5a2.5 2.5 0 1 1-2.5-2.5c.4 0 .7.1 1 .2V5.5l11-2v11a2.5 2.5 0 1 1-2.5-2.5c.4 0 .7.1 1 .2V7.3l-8 1.5v8.7z" fill="currentColor"/><g class="ic-off" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 7.5v10M15 7.5v10"/></g></svg></button>
 
 <!-- COVER: panel pintu -> taman bunga & rumah adat -> masuk lewat pintu rumah -->
@@ -1431,13 +1448,12 @@ main.v4 .q-angklung.shake .t2{animation:kTube .12s linear .04s 7}
         <button type="button" id="plBack" hidden></button><button type="button" id="plFwd" hidden></button>
       </div>
     </div>
-    <div class="q-mead rv q-mead-hero" aria-hidden="true"><img class="m-back" src="assets/v7/a-back.webp" width="900" height="461" alt="" loading="lazy" draggable="false"><img class="m-mid" src="assets/v7/a-mid.webp" width="900" height="461" alt="" loading="lazy" draggable="false"><img class="m-front" src="assets/v7/a-front.webp" width="900" height="461" alt="" loading="lazy" draggable="false"><img class="m-fringe" src="assets/v7/a-fringe.webp" width="900" height="461" alt="" loading="lazy" draggable="false"></div>
+    <div class="q-mead rv q-mead-hero" aria-hidden="true"><img class="m-body" src="assets/m/a-body.webp" width="760" height="389" alt="" loading="lazy" decoding="async" draggable="false"><img class="m-fringe" src="assets/m/a-fringe.webp" width="760" height="389" alt="" loading="lazy" decoding="async" draggable="false"></div>
   </section>
 
   <!-- B · AYAT: kartu katun, sudut bunga pastel, setangkai mawar biru rebah -->
   <section class="q-sec q-ayat">
     <div class="q-sheetwrap">
-      <div class="q-mihrab-wrap" aria-hidden="true"><svg class="q-mihrab" viewBox="0 0 300 200" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4"><path d="M20 200V110C20 60 80 34 150 6C220 34 280 60 280 110V200"/><path d="M34 200V112C34 70 88 48 150 22C212 48 266 70 266 112V200" opacity=".6"/><path d="M150 6V-2"/><circle cx="150" cy="-6" r="3.5"/></g><g fill="currentColor"><path d="M60 40l2 5 5 1-4 3 1 5-4-3-4 3 1-5-4-3 5-1z"/><path d="M236 30l1.6 4 4 .8-3 2.4.8 4-3.4-2.2-3.4 2.2.8-4-3-2.4 4-.8z"/></g></svg></div>
       <img class="q-corner q-corner-ayat rv q-drop" loading="lazy" src="assets/v8/corner-ayat.webp" alt="" aria-hidden="true" draggable="false">
       <figure class="q-cotton q-sheet rv q-drop">
         <p class="k-ar" lang="ar">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ۚ إِنَّ فِي ذَٰلِكَ لَآيَاتٍ لِّقَوْمٍ يَتَفَكَّرُونَ</p>
@@ -1456,7 +1472,7 @@ main.v4 .q-angklung.shake .t2{animation:kTube .12s linear .04s 7}
     <p class="q-hint rv">Ketuk potret untuk menabur kelopak bunga</p>
     <div class="q-people" id="people"></div>
     <p class="k-lead q-doa rv">Untuk mengikuti sunnah Rasul-Mu dalam membentuk keluarga yang sakinah, mawaddah, warahmah. Berilah keturunan yang sholeh/sholehah dan taat kepada Allah SWT, serta berbakti kepada kedua orang tua.</p>
-    <div class="q-mead rv" aria-hidden="true"><img class="m-back" src="assets/v7/b-back.webp" width="900" height="461" alt="" loading="lazy" draggable="false"><img class="m-mid" src="assets/v7/b-mid.webp" width="900" height="461" alt="" loading="lazy" draggable="false"><img class="m-front" src="assets/v7/b-front.webp" width="900" height="461" alt="" loading="lazy" draggable="false"><img class="m-fringe" src="assets/v7/b-fringe.webp" width="900" height="461" alt="" loading="lazy" draggable="false"></div>
+    <div class="q-mead rv" aria-hidden="true"><img class="m-body" src="assets/m/b-body.webp" width="760" height="389" alt="" loading="lazy" decoding="async" draggable="false"><img class="m-fringe" src="assets/m/b-fringe.webp" width="760" height="389" alt="" loading="lazy" decoding="async" draggable="false"></div>
   </section>
 
   <!-- D · ACARA: bidang dusty blue, kartu-kartu kertas di atasnya -->
@@ -1469,7 +1485,6 @@ main.v4 .q-angklung.shake .t2{animation:kTube .12s linear .04s 7}
       <div><b data-u="m">0</b><small>Menit</small></div>
       <div><b data-u="s">0</b><small>Detik</small></div>
     </div>
-    <svg class="q-payung" viewBox="-112 -112 224 224" aria-hidden="true"><defs><radialGradient id="pg0"><stop offset="0" stop-color="#FBEFF0"/><stop offset="1" stop-color="#EDC3CC"/></radialGradient><radialGradient id="pg1"><stop offset="0" stop-color="#FFF8F3"/><stop offset="1" stop-color="#F3D6DA"/></radialGradient></defs><g class="q-payung-spin"><g fill="#EDC3CC"><circle cx="100.0" cy="0.0" r="6.4"/><circle cx="98.1" cy="19.5" r="6.4"/><circle cx="92.4" cy="38.3" r="6.4"/><circle cx="83.1" cy="55.6" r="6.4"/><circle cx="70.7" cy="70.7" r="6.4"/><circle cx="55.6" cy="83.1" r="6.4"/><circle cx="38.3" cy="92.4" r="6.4"/><circle cx="19.5" cy="98.1" r="6.4"/><circle cx="0.0" cy="100.0" r="6.4"/><circle cx="-19.5" cy="98.1" r="6.4"/><circle cx="-38.3" cy="92.4" r="6.4"/><circle cx="-55.6" cy="83.1" r="6.4"/><circle cx="-70.7" cy="70.7" r="6.4"/><circle cx="-83.1" cy="55.6" r="6.4"/><circle cx="-92.4" cy="38.3" r="6.4"/><circle cx="-98.1" cy="19.5" r="6.4"/><circle cx="-100.0" cy="0.0" r="6.4"/><circle cx="-98.1" cy="-19.5" r="6.4"/><circle cx="-92.4" cy="-38.3" r="6.4"/><circle cx="-83.1" cy="-55.6" r="6.4"/><circle cx="-70.7" cy="-70.7" r="6.4"/><circle cx="-55.6" cy="-83.1" r="6.4"/><circle cx="-38.3" cy="-92.4" r="6.4"/><circle cx="-19.5" cy="-98.1" r="6.4"/><circle cx="-0.0" cy="-100.0" r="6.4"/><circle cx="19.5" cy="-98.1" r="6.4"/><circle cx="38.3" cy="-92.4" r="6.4"/><circle cx="55.6" cy="-83.1" r="6.4"/><circle cx="70.7" cy="-70.7" r="6.4"/><circle cx="83.1" cy="-55.6" r="6.4"/><circle cx="92.4" cy="-38.3" r="6.4"/><circle cx="98.1" cy="-19.5" r="6.4"/></g><path d="M0 0L100.0 0.0A100 100 0 0 1 92.4 38.3Z" fill="url(#pg0)"/><path d="M0 0L92.4 38.3A100 100 0 0 1 70.7 70.7Z" fill="url(#pg1)"/><path d="M0 0L70.7 70.7A100 100 0 0 1 38.3 92.4Z" fill="url(#pg0)"/><path d="M0 0L38.3 92.4A100 100 0 0 1 0.0 100.0Z" fill="url(#pg1)"/><path d="M0 0L0.0 100.0A100 100 0 0 1 -38.3 92.4Z" fill="url(#pg0)"/><path d="M0 0L-38.3 92.4A100 100 0 0 1 -70.7 70.7Z" fill="url(#pg1)"/><path d="M0 0L-70.7 70.7A100 100 0 0 1 -92.4 38.3Z" fill="url(#pg0)"/><path d="M0 0L-92.4 38.3A100 100 0 0 1 -100.0 0.0Z" fill="url(#pg1)"/><path d="M0 0L-100.0 0.0A100 100 0 0 1 -92.4 -38.3Z" fill="url(#pg0)"/><path d="M0 0L-92.4 -38.3A100 100 0 0 1 -70.7 -70.7Z" fill="url(#pg1)"/><path d="M0 0L-70.7 -70.7A100 100 0 0 1 -38.3 -92.4Z" fill="url(#pg0)"/><path d="M0 0L-38.3 -92.4A100 100 0 0 1 -0.0 -100.0Z" fill="url(#pg1)"/><path d="M0 0L-0.0 -100.0A100 100 0 0 1 38.3 -92.4Z" fill="url(#pg0)"/><path d="M0 0L38.3 -92.4A100 100 0 0 1 70.7 -70.7Z" fill="url(#pg1)"/><path d="M0 0L70.7 -70.7A100 100 0 0 1 92.4 -38.3Z" fill="url(#pg0)"/><path d="M0 0L92.4 -38.3A100 100 0 0 1 100.0 -0.0Z" fill="url(#pg1)"/><g stroke="#C9A96B" stroke-width="1" opacity=".75"><line x1="0" y1="0" x2="100.0" y2="0.0"/><line x1="0" y1="0" x2="92.4" y2="38.3"/><line x1="0" y1="0" x2="70.7" y2="70.7"/><line x1="0" y1="0" x2="38.3" y2="92.4"/><line x1="0" y1="0" x2="0.0" y2="100.0"/><line x1="0" y1="0" x2="-38.3" y2="92.4"/><line x1="0" y1="0" x2="-70.7" y2="70.7"/><line x1="0" y1="0" x2="-92.4" y2="38.3"/><line x1="0" y1="0" x2="-100.0" y2="0.0"/><line x1="0" y1="0" x2="-92.4" y2="-38.3"/><line x1="0" y1="0" x2="-70.7" y2="-70.7"/><line x1="0" y1="0" x2="-38.3" y2="-92.4"/><line x1="0" y1="0" x2="-0.0" y2="-100.0"/><line x1="0" y1="0" x2="38.3" y2="-92.4"/><line x1="0" y1="0" x2="70.7" y2="-70.7"/><line x1="0" y1="0" x2="92.4" y2="-38.3"/></g><circle r="100" fill="none" stroke="#C9A96B" stroke-width="1.2" opacity=".7"/><circle r="48" fill="none" stroke="#C9A96B" stroke-width=".8" stroke-dasharray="2 4" opacity=".7"/><g transform="translate(64.7 13.1) rotate(0)"><ellipse cx="0" cy="-7" rx="4.2" ry="7" fill="#E7AEBD" transform="rotate(0)"/><ellipse cx="0" cy="-7" rx="4.2" ry="7" fill="#E7AEBD" transform="rotate(72)"/><ellipse cx="0" cy="-7" rx="4.2" ry="7" fill="#E7AEBD" transform="rotate(144)"/><ellipse cx="0" cy="-7" rx="4.2" ry="7" fill="#E7AEBD" transform="rotate(216)"/><ellipse cx="0" cy="-7" rx="4.2" ry="7" fill="#E7AEBD" transform="rotate(288)"/><circle r="3" fill="#E9CF8C"/></g><circle cx="33.2" cy="22.3" r="4" fill="#F6E9C8" opacity=".9"/><g transform="translate(36.5 55.0) rotate(40)"><ellipse cx="0" cy="-7" rx="4.2" ry="7" fill="#A9BFDF" transform="rotate(0)"/><ellipse cx="0" cy="-7" rx="4.2" ry="7" fill="#A9BFDF" transform="rotate(72)"/><ellipse cx="0" cy="-7" rx="4.2" ry="7" fill="#A9BFDF" transform="rotate(144)"/><ellipse cx="0" cy="-7" rx="4.2" ry="7" fill="#A9BFDF" transform="rotate(216)"/><ellipse cx="0" cy="-7" rx="4.2" ry="7" fill="#A9BFDF" transform="rotate(288)"/><circle r="3" fill="#E9CF8C"/></g><circle cx="7.7" cy="39.3" r="4" fill="#F6E9C8" opacity=".9"/><g transform="translate(-13.1 64.7) rotate(80)"><ellipse cx="0" cy="-7" rx="4.2" ry="7" fill="#E7AEBD" transform="rotate(0)"/><ellipse cx="0" cy="-7" rx="4.2" ry="7" fill="#E7AEBD" transform="rotate(72)"/><ellipse cx="0" cy="-7" rx="4.2" ry="7" fill="#E7AEBD" transform="rotate(144)"/><ellipse cx="0" cy="-7" rx="4.2" ry="7" fill="#E7AEBD" transform="rotate(216)"/><ellipse cx="0" cy="-7" rx="4.2" ry="7" fill="#E7AEBD" transform="rotate(288)"/><circle r="3" fill="#E9CF8C"/></g><circle cx="-22.3" cy="33.2" r="4" fill="#F6E9C8" opacity=".9"/><g transform="translate(-55.0 36.5) rotate(120)"><ellipse cx="0" cy="-7" rx="4.2" ry="7" fill="#A9BFDF" transform="rotate(0)"/><ellipse cx="0" cy="-7" rx="4.2" ry="7" fill="#A9BFDF" transform="rotate(72)"/><ellipse cx="0" cy="-7" rx="4.2" ry="7" fill="#A9BFDF" transform="rotate(144)"/><ellipse cx="0" cy="-7" rx="4.2" ry="7" fill="#A9BFDF" transform="rotate(216)"/><ellipse cx="0" cy="-7" rx="4.2" ry="7" fill="#A9BFDF" transform="rotate(288)"/><circle r="3" fill="#E9CF8C"/></g><circle cx="-39.3" cy="7.7" r="4" fill="#F6E9C8" opacity=".9"/><g transform="translate(-64.7 -13.1) rotate(160)"><ellipse cx="0" cy="-7" rx="4.2" ry="7" fill="#E7AEBD" transform="rotate(0)"/><ellipse cx="0" cy="-7" rx="4.2" ry="7" fill="#E7AEBD" transform="rotate(72)"/><ellipse cx="0" cy="-7" rx="4.2" ry="7" fill="#E7AEBD" transform="rotate(144)"/><ellipse cx="0" cy="-7" rx="4.2" ry="7" fill="#E7AEBD" transform="rotate(216)"/><ellipse cx="0" cy="-7" rx="4.2" ry="7" fill="#E7AEBD" transform="rotate(288)"/><circle r="3" fill="#E9CF8C"/></g><circle cx="-33.2" cy="-22.3" r="4" fill="#F6E9C8" opacity=".9"/><g transform="translate(-36.5 -55.0) rotate(200)"><ellipse cx="0" cy="-7" rx="4.2" ry="7" fill="#A9BFDF" transform="rotate(0)"/><ellipse cx="0" cy="-7" rx="4.2" ry="7" fill="#A9BFDF" transform="rotate(72)"/><ellipse cx="0" cy="-7" rx="4.2" ry="7" fill="#A9BFDF" transform="rotate(144)"/><ellipse cx="0" cy="-7" rx="4.2" ry="7" fill="#A9BFDF" transform="rotate(216)"/><ellipse cx="0" cy="-7" rx="4.2" ry="7" fill="#A9BFDF" transform="rotate(288)"/><circle r="3" fill="#E9CF8C"/></g><circle cx="-7.7" cy="-39.3" r="4" fill="#F6E9C8" opacity=".9"/><g transform="translate(13.1 -64.7) rotate(240)"><ellipse cx="0" cy="-7" rx="4.2" ry="7" fill="#E7AEBD" transform="rotate(0)"/><ellipse cx="0" cy="-7" rx="4.2" ry="7" fill="#E7AEBD" transform="rotate(72)"/><ellipse cx="0" cy="-7" rx="4.2" ry="7" fill="#E7AEBD" transform="rotate(144)"/><ellipse cx="0" cy="-7" rx="4.2" ry="7" fill="#E7AEBD" transform="rotate(216)"/><ellipse cx="0" cy="-7" rx="4.2" ry="7" fill="#E7AEBD" transform="rotate(288)"/><circle r="3" fill="#E9CF8C"/></g><circle cx="22.3" cy="-33.2" r="4" fill="#F6E9C8" opacity=".9"/><g transform="translate(55.0 -36.5) rotate(280)"><ellipse cx="0" cy="-7" rx="4.2" ry="7" fill="#A9BFDF" transform="rotate(0)"/><ellipse cx="0" cy="-7" rx="4.2" ry="7" fill="#A9BFDF" transform="rotate(72)"/><ellipse cx="0" cy="-7" rx="4.2" ry="7" fill="#A9BFDF" transform="rotate(144)"/><ellipse cx="0" cy="-7" rx="4.2" ry="7" fill="#A9BFDF" transform="rotate(216)"/><ellipse cx="0" cy="-7" rx="4.2" ry="7" fill="#A9BFDF" transform="rotate(288)"/><circle r="3" fill="#E9CF8C"/></g><circle cx="39.3" cy="-7.7" r="4" fill="#F6E9C8" opacity=".9"/><circle r="11" fill="#D9BE84"/><circle r="5" fill="#B8954E"/></g></svg>
     <div class="q-tickets">
       <article class="q-ticket t1 rv q-drop"><p class="q-tk-h">Akad Nikah</p><p class="q-tk-d"><span id="dow"></span>, <span id="dnum"></span> <span id="dmy"></span></p><p class="q-tk-t" id="evAkad"></p></article>
       <article class="q-ticket t2 rv q-drop" style="--rd:.15s"><p class="q-tk-h">Resepsi</p><p class="q-tk-d" data-date-long></p><p class="q-tk-t" id="evResepsi"></p></article>
@@ -1546,14 +1561,14 @@ main.v4 .q-angklung.shake .t2{animation:kTube .12s linear .04s 7}
       <img class="q-pen rv q-drop" style="--rd:.35s" loading="lazy" src="assets/v5/pen.webp" alt="" aria-hidden="true" draggable="false">
     </div>
     <div class="q-wall">
-      <button type="button" class="q-angklung" id="angklung" aria-label="Goyangkan angklung"><svg class="q-angklung-svg" viewBox="0 0 120 150" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 132H106M20 132V24M100 132V24M14 24H106M14 62H106"/><g class="tb t1"><path d="M34 128V44l10-8v92Z"/><path d="M34 112h10M34 98h10"/></g><g class="tb t2"><path d="M62 128V30l14-10v108Z"/><path d="M62 112h14M62 96h14"/></g><path d="M30 140h60" stroke-width="3"/></g></svg><span>ketuk angklung</span></button>
+      <button type="button" class="q-angklung" id="angklung" aria-label="Goyangkan angklung"><img class="q-angklung-img" src="assets/r/angklung.webp" width="140" height="300" alt="" loading="lazy" draggable="false"><span>ketuk angklung</span></button>
       <div class="q-wall-h"><p class="k-lab">Ucapan &amp; Doa</p><p class="q-wall-n" id="wishCount"></p></div>
       <div class="q-wall-stat" id="wishStat" aria-live="polite"></div>
       <ul class="q-wishes" id="wishes"></ul>
       <button type="button" class="k-btn sm q-more" id="wishMore" hidden>Lihat ucapan lainnya</button>
     </div>
     <p class="k-foot"><span data-name="a"></span> &amp; <span data-name="b"></span> · <span data-date-short></span></p>
-    <div class="q-mead rv q-mead-end" aria-hidden="true"><img class="m-back" src="assets/v7/c-back.webp" width="900" height="461" alt="" loading="lazy" draggable="false"><img class="m-mid" src="assets/v7/c-mid.webp" width="900" height="461" alt="" loading="lazy" draggable="false"><img class="m-front" src="assets/v7/c-front.webp" width="900" height="461" alt="" loading="lazy" draggable="false"><img class="m-fringe" src="assets/v7/c-fringe.webp" width="900" height="461" alt="" loading="lazy" draggable="false"></div>
+    <div class="q-mead rv q-mead-end" aria-hidden="true"><img class="m-body" src="assets/m/c-body.webp" width="760" height="389" alt="" loading="lazy" decoding="async" draggable="false"><img class="m-fringe" src="assets/m/c-fringe.webp" width="760" height="389" alt="" loading="lazy" decoding="async" draggable="false"></div>
   </section>
 
 </main>
@@ -1869,7 +1884,7 @@ const people = $('#people');
       <img class="q-ph" src="assets/${ph}.webp" alt="Potret ${p.nick}" decoding="async" loading="lazy" draggable="false">
       <img class="q-cres q-cres-f" src="assets/v9/g-${cr}-front.webp" alt="" aria-hidden="true" loading="lazy" draggable="false">
     </div>
-    <div class="q-card q-ptag rv q-drop" style="--rd:.2s">${i ? BENDO : SIGER}<p class="k-lab">${p === CONFIG.wanita ? 'The Bride' : 'The Groom'}</p>
+    <div class="q-card q-ptag rv q-drop" style="--rd:.2s"><p class="k-lab">${p === CONFIG.wanita ? 'The Bride' : 'The Groom'}</p>
     <h3 class="k-nick"></h3><p class="k-full"></p></div>`;
   $('.k-nick', art).textContent = p.nick; $('.k-full', art).textContent = p.full;
   people.appendChild(art);
@@ -1913,15 +1928,7 @@ const io = 'IntersectionObserver' in window ? new IntersectionObserver((ents) =>
 }, { threshold: .14, rootMargin: '0px 0px -6% 0px' }) : null;
 const observe = () => $$('#stage .rv, #stage svg').forEach(el => io ? io.observe(el) : el.classList.add('on'));
 
-/* parallax halus untuk bunga cat air */
-(() => {
-  if (reduce) return;
-  const els = $$('#stage .wc, #stage .wash'); let tick = false;
-  const run = () => { tick = false; const vh = innerHeight;
-    for (const el of els) { const r = el.getBoundingClientRect(); if (r.bottom < -200 || r.top > vh + 200) continue;
-      const k = el.classList.contains('wash') ? .05 : .07; el.style.translate = `0 ${((r.top + r.height / 2 - vh / 2) * -k).toFixed(1)}px`; } };
-  addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(run); } }, { passive: true }); run();
-})();
+
 /* kupu-kupu di sepanjang isi undangan */
 function contentFlies() {
   if (reduce || $('#flies3')) return;
@@ -1964,19 +1971,7 @@ function startPetals() {
   })();
 }
 
-/* angin: kanopi bergoyang mengikuti kecepatan scroll */
-(() => {
-  if (reduce) return;
-  let last = scrollY, wind = 0, run = false;
-  const root = document.documentElement;
-  const step = () => {
-    const dy = scrollY - last; last = scrollY;
-    wind += (Math.max(-4, Math.min(4, dy * .12)) - wind) * .12;
-    root.style.setProperty('--wind', wind.toFixed(2));
-    if (Math.abs(wind) > .02 || Math.abs(dy) > .5) requestAnimationFrame(step); else { run = false; root.style.setProperty('--wind', 0); }
-  };
-  addEventListener('scroll', () => { if (!run) { run = true; requestAnimationFrame(step); } }, { passive: true });
-})();
+
 
 /* =========================================================
    INTRO: panel pintu -> taman bunga & rumah adat -> masuk
@@ -2233,6 +2228,7 @@ function openPanels2() {
 function enterHouse() {
   if (stage !== 1 || !enterReady) return; stage = 2;
   cover.classList.add('opening');
+  $('main.v4').classList.add('live');
   scrollTo(0, 0);
   const done = () => { $('#hero').classList.add('go'); observe(); };
   if (reduce) { cover.classList.add('gone'); done(); return; }
@@ -2342,6 +2338,14 @@ let lastMsg = '';
       if (!bgm.paused) { bgm.volume = .35; setTimeout(() => { bgm.volume = .8; }, 1300); }
     } catch (e) {}
   });
+})();
+
+/* performa: tandai section di layar (animasi jalan) & dekat layar (latar dimuat) */
+(() => {
+  const secs = $$('main.v4 > section');
+  const near = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('bgon'); near.unobserve(e.target); } }), { rootMargin: '900px 0px' });
+  const vis = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('inview', e.isIntersecting)), { rootMargin: '120px 0px' });
+  secs.forEach(s => { near.observe(s); vis.observe(s); });
 })();
 /* ucapan tamu: API (CONFIG.ucapanApi, mis. Google Apps Script) bila diisi; tanpa itu disimpan di perangkat ini */
 const WKEY = 'ucapan-dhila-fahmi', wishBox = $('#wishes'), wishStat = $('#wishStat');
