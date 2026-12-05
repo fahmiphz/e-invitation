@@ -116,7 +116,8 @@ svg.flora .fb{transform-origin:50% 100%}
 .logo-hit:active{transform:scale(.97)}
 .s1-hint{margin-top:34px;font:400 10px/1 var(--f-body);letter-spacing:.38em;text-transform:uppercase;color:var(--mute);animation:hintfade 2.4s ease-in-out infinite alternate}
 .s1 .c-guest{margin-top:40px}
-.s1-line{width:42px;height:1px;margin:30px auto 0;background:linear-gradient(90deg,transparent,#C9739A,transparent)}
+.s1-line{position:relative;width:120px;height:9px;margin:30px auto 0;background:linear-gradient(90deg,transparent,#B8955A 30%,#B8955A 70%,transparent) center/100% 1px no-repeat}
+.s1-line::before{content:"";position:absolute;left:50%;top:50%;width:7px;height:7px;background:#B8955A;transform:translate(-50%,-50%) rotate(45deg);box-shadow:0 0 0 2px #F6E6E4,0 0 0 3px rgba(201,115,154,.6)}
 #cover.leave .logo-hit{opacity:0;transform:scale(.92) translateY(-6px)}
 #cover.leave .s1>:not(.logo-hit){opacity:0;transition:opacity .4s ease}
 #flies1{position:absolute;inset:0;z-index:4;pointer-events:none}
@@ -2038,10 +2039,10 @@ function panelSVG(pw, H, seed, mirror) {
   let star = `<g fill="#D1789C" fill-opacity=".5">`;
   for (let i = 0; i < 9; i++) { const x = pw * (.14 + rnd() * .62), y = H * (.06 + i * .105 + rnd() * .03), r = 5 + rnd() * 5; star += `<g transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(rnd()*45)})"><rect x="${-r}" y="${-r}" width="${2*r}" height="${2*r}" transform="rotate(45)" opacity=".6"/><rect x="${-r}" y="${-r}" width="${2*r}" height="${2*r}"/><circle r="${r*.35}" fill="#F9F4F2"/></g>`; }
   star += '</g>';
-  const fr = `<path d="${frame(0)}" fill="none" stroke="#D9A3B9" stroke-opacity=".7" stroke-width=".9"/>`;
+  const fr = `<path d="${frame(0)}" fill="none" stroke="#B8955A" stroke-opacity=".95" stroke-width="1.4"/><path d="${frame(5)}" fill="none" stroke="#C9739A" stroke-opacity=".75" stroke-width=".8"/>`;
   let notch = '';
-  for (let k = 1; k < n; k++) { const y = y0 + k * L, x = xs - 15; notch += `<g transform="translate(${f1(x)} ${f1(y)})" stroke="${bl}" stroke-width="1" fill="none">${[0, 45, 90, 135].map(a => `<path d="M-7 0H7" transform="rotate(${a})"/>`).join('')}<circle r="2.2" fill="#F9F4F2"/></g>`; }
-  const body = g + fr;
+  for (let k = 0; k <= n; k++) { const y = y0 + k * L - (k === 0 ? rr * .2 : k === n ? -rr * .2 : 0), x = xs; notch += `<g transform="translate(${f1(x)} ${f1(y)})"><path d="M0 -6L4.2 0L0 6L-4.2 0Z" fill="#B8955A"/><circle r="1.4" fill="#FBF3EE"/></g>`; }
+  const body = g + fr + notch;
   return `<svg viewBox="0 0 ${pw} ${H}" preserveAspectRatio="none" aria-hidden="true">${mirror ? `<g transform="translate(${pw} 0) scale(-1 1)">${body}</g>` : body}</svg>`;
 }
 
