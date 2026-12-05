@@ -1883,10 +1883,8 @@ const people = $('#people');
       <img class="q-cres q-cres-f" src="assets/v9/g-${cr}-front.webp" alt="" aria-hidden="true" loading="lazy" draggable="false">
     </div>
     <div class="q-card q-ptag rv q-drop" style="--rd:.2s">${i ? BENDO : SIGER}<p class="k-lab">${p === CONFIG.wanita ? 'The Bride' : 'The Groom'}</p>
-    <h3 class="k-nick"></h3><p class="k-full"></p><p class="k-child"></p><p class="k-par"></p></div>`;
-  $('.k-nick', art).textContent = p.nick; $('.k-full', art).textContent = p.full; $('.k-child', art).textContent = p.child;
-  const par = $('.k-par', art); par.append(p.father);
-  const sp = document.createElement('span'); sp.textContent = '&'; par.append(sp, p.mother);
+    <h3 class="k-nick"></h3><p class="k-full"></p></div>`;
+  $('.k-nick', art).textContent = p.nick; $('.k-full', art).textContent = p.full;
   people.appendChild(art);
   if (i === 0) { const amp = document.createElement('div'); amp.className = 'k-amp q-rings rv'; amp.setAttribute('aria-hidden', 'true'); amp.innerHTML = '<img src="assets/v10/rings.webp" alt="" loading="lazy" draggable="false"><span>&amp;</span>'; people.appendChild(amp); }
 });
