@@ -142,6 +142,7 @@ svg.flora .fb{transform-origin:50% 100%}
 .pn{position:absolute;top:0;bottom:0;width:50%;transition:transform 2.1s cubic-bezier(.72,0,.16,1);pointer-events:auto;will-change:transform}
 .pn.l{left:0}.pn.r{right:0}
 .pn svg{display:block;width:100%;height:100%}
+.pn::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:url(assets/bg2/paper.webp) center/cover;mix-blend-mode:multiply;opacity:.3}
 .pn.l::after,.pn.r::after{content:"";position:absolute;top:0;bottom:0;width:18px;pointer-events:none;opacity:0;transition:opacity .4s ease}
 #cover.opened1 .pn::after{opacity:1}
 .pn.l::after{right:-18px;background:linear-gradient(90deg,rgba(110,60,85,.22),transparent)}
@@ -1990,12 +1991,12 @@ function hibiscus(r, [a, b, c]) {
 }
 const RP2 = ['#E0709B', '#EE9BB8', '#F8C7D7', '#A8456F'];
 $('#defs').innerHTML = `<defs>
-  <g id="rp1">${rose(20, RP)}</g><g id="rp2">${rose(20, RP2)}</g><g id="rb">${rose(20, RB)}</g><g id="rw">${rose(20, RW)}</g>
-  <g id="hb1">${hibiscus(22, ['#E8689C', '#F7A9C8', '#8C2D5A'])}</g><g id="hb2">${hibiscus(22, ['#F6A9C6', '#FCD3E1', '#B24A7F'])}</g>
-  <g id="bl1">${blossom(14, C.blue)}</g><g id="bl2">${blossom(14, C.blueL)}</g><g id="mel">${melati(10)}</g>
-  <g id="lf">${leaf(30, 11)}</g><g id="lf2">${leaf(24, 9, C.sage2)}</g>
-  <g id="bsh"><ellipse cy="-7" rx="31" ry="10" fill="#86A584"/><circle cx="-16" cy="-14" r="12" fill="#93B28E"/><circle cx="16" cy="-13" r="12" fill="#93B28E"/><circle cx="-2" cy="-19" r="15" fill="#A3C09B"/><path d="M-12 -24q8 -7 18 -2M-24 -15q4 -5 10 -5M12 -20q6 -2 11 3" stroke="#C1D8B6" stroke-width="2.2" stroke-linecap="round" fill="none"/></g>
-  <g id="sp1">${spike(80, 10)}</g><g id="sp2">${spike(56, -9, C.blueL)}</g>
+  <g id="rp1"><image href="assets/s/rp1.webp" x="-32.0" y="-16.6" width="64" height="33.2"/></g><g id="rp2"><image href="assets/s/rp2.webp" x="-33.0" y="-22.8" width="66" height="45.6"/></g><g id="rb"><image href="assets/s/rb.webp" x="-29.0" y="-19.4" width="58" height="38.7"/></g><g id="rw"><image href="assets/s/rw.webp" x="-31.0" y="-20.2" width="62" height="40.4"/></g>
+  <g id="hb1"><image href="assets/s/hb1.webp" x="-35.0" y="-19.6" width="70" height="39.2"/></g><g id="hb2"><image href="assets/s/hb2.webp" x="-35.0" y="-19.6" width="70" height="39.1"/></g>
+  <g id="bl1"><image href="assets/s/bl1.webp" x="-22.0" y="-17.4" width="44" height="34.7"/></g><g id="bl2"><image href="assets/s/bl2.webp" x="-18.0" y="-13.5" width="36" height="27.0"/></g><g id="mel"><image href="assets/s/mel.webp" x="-17.0" y="-12.8" width="34" height="25.7"/></g>
+  <g id="lf"><image href="assets/s/lf.webp" x="0.0" y="-18.5" width="38" height="37.0"/></g><g id="lf2"><image href="assets/s/lf.webp" x="0.0" y="-14.6" width="30" height="29.2"/></g>
+  <g id="bsh"><image href="assets/s/bsh.webp" x="-42.0" y="-63.5" width="84" height="70.6"/></g>
+  <g id="sp1"><image href="assets/s/sp1.webp" x="-25.0" y="-51.0" width="50" height="51.0"/></g><g id="sp2"><image href="assets/s/sp2.webp" x="-21.0" y="-42.7" width="42" height="42.7"/></g>
   <radialGradient id="gShd"><stop offset="0" stop-color="#3C5532" stop-opacity=".4"/><stop offset="1" stop-color="#3C5532" stop-opacity="0"/></radialGradient>
   <pattern id="pnDots" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="6.5" cy="6.5" r="1.1" fill="#D1789C" fill-opacity=".3"/></pattern>
   <pattern id="pnKaw" width="80" height="80" patternUnits="userSpaceOnUse" fill="none" stroke="#D1789C" stroke-opacity=".2" stroke-width="1"><ellipse cx="40" cy="20" rx="9" ry="18"/><ellipse cx="40" cy="60" rx="9" ry="18"/><ellipse cx="20" cy="40" rx="18" ry="9"/><ellipse cx="60" cy="40" rx="18" ry="9"/></pattern>
@@ -2061,7 +2062,7 @@ function layoutCover() {
     <clipPath id="cT2"><path d="M${f1(W * .5)} ${f1(yh + 2)}C${f1(W * .56)} ${f1(Y(1.5))},${f1(W * .62)} ${f1(Y(6.4))},${f1(W * .78)} ${f1(Y(6.8))}C${f1(W * .9)} ${f1(Y(7))},${f1(W)} ${f1(Y(5.4))},${W + 10} ${f1(Y(4.6))}L${W + 10} ${f1(yh + 2)}Z"/></clipPath></defs>`;
   /* lanskap: lukisan Pegunungan Preanger (Marianne North, domain publik) diolah jadi lapisan cat air */
   { const iw = W * 1.24, ih = iw * 393 / 900; L += `<image href="assets/r/preanger.webp" x="${f1(-W * .12)}" y="${f1(yh - ih * .9)}" width="${f1(iw)}" height="${f1(ih)}" preserveAspectRatio="none"/>`; }
-  L += `<rect x="0" y="${f1(yh)}" width="${W}" height="${H - yh + 2}" fill="url(#gG)"/>
+  L += `<image href="assets/r/ground.jpg" x="0" y="${f1(yh - 2)}" width="${W}" height="${f1(H - yh + 4)}" preserveAspectRatio="none"/>
     <rect x="0" y="${f1(yh - U * 2.4)}" width="${W}" height="${f1(U * 4.8)}" fill="url(#gF)"/>`;
   L += `<polygon points="${cx - rh(1.12)},${gy(1.12)} ${cx - rh(sh - .01)},${gy(sh - .01)} ${cx + rh(sh - .01)},${gy(sh - .01)} ${cx + rh(1.12)},${gy(1.12)}" fill="url(#gR)"/>
     <path d="M${cx - rh(1.12)} ${gy(1.12)}L${cx - rh(sh)} ${gy(sh)}M${cx + rh(1.12)} ${gy(1.12)}L${cx + rh(sh)} ${gy(sh)}" stroke="#fff" stroke-opacity=".7" stroke-width="2" fill="none"/>`;
