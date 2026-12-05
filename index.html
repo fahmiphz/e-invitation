@@ -1381,6 +1381,27 @@ main.v4:not(.live){content-visibility:hidden}
 .pfl.bl{left:calc(var(--fw) * -.14)!important;bottom:calc(var(--fw) * -.12)!important}
 .pfl.bl img{filter:drop-shadow(0 8px 10px rgba(90,40,60,.18))}
 .pfl img{filter:drop-shadow(2px 6px 6px rgba(120,60,80,.18))}
+
+/* ===== Sunda: batik mega mendung, siger emas, ronce melati ===== */
+main.v4 #hero,main.v4 .q-couple,main.v4 .q-rsvp{background:linear-gradient(180deg,rgba(250,246,238,.55),rgba(250,246,238,.25) 40%,rgba(250,246,238,.55)),url(assets/sd/mm-ivory.jpg) center top/100% auto repeat-y!important}
+main.v4 .q-ayat,main.v4 .q-close{background:linear-gradient(180deg,rgba(248,240,238,.5),rgba(248,240,238,.2) 40%,rgba(248,240,238,.5)),url(assets/sd/mm-blush.jpg) center top/100% auto repeat-y!important}
+main.v4 .q-event{background:linear-gradient(180deg,rgba(84,100,132,.25),rgba(84,100,132,0) 30%,rgba(84,100,132,.25)),url(assets/sd/mm-blue.jpg) center top/100% auto repeat-y!important}
+main.v4>section{position:relative}
+main.v4>section+section::before{content:"";position:absolute;left:0;right:0;top:-7px;height:14px;z-index:4;pointer-events:none;
+ background:linear-gradient(#b8955a,#b8955a) 0 0/100% 1.5px no-repeat,linear-gradient(#b8955a,#b8955a) 0 100%/100% 1.5px no-repeat,url(assets/sd/mm-blue.jpg) center/180px auto;box-shadow:0 2px 4px rgba(60,50,40,.18)}
+.sd-siger{display:block;width:150px;height:auto;margin:0 auto;filter:drop-shadow(0 3px 3px rgba(110,80,30,.28));overflow:visible}
+main.v4 .q-name .sd-card{position:absolute;left:50%;top:-44px;width:132px;margin-left:-66px;z-index:3}
+main.v4 .q-close .q-doves .d2{display:none}
+main.v4 .q-closecard .sd-card{position:absolute;left:50%;top:-46px;width:138px;margin-left:-69px;z-index:3}
+main.v4 .sd-head{width:120px;margin-bottom:10px}
+main.v4 .sd-div{position:relative;z-index:3;display:flex;align-items:center;gap:10px;width:min(80%,330px);margin:50px auto 10px;pointer-events:none}
+main.v4 .sd-mini{flex:0 0 auto;width:64px;height:auto;filter:drop-shadow(0 2px 2px rgba(110,80,30,.25))}
+main.v4 .sd-rule{flex:1;height:9px;position:relative;background:linear-gradient(#b8955a,#b8955a) 0 1px/100% 1px no-repeat,linear-gradient(#b8955a,#b8955a) 0 6px/100% 1px no-repeat}
+main.v4 .sd-rule.l{-webkit-mask:linear-gradient(90deg,transparent,#000 40%);mask:linear-gradient(90deg,transparent,#000 40%)}
+main.v4 .sd-rule.r{-webkit-mask:linear-gradient(270deg,transparent,#000 40%);mask:linear-gradient(270deg,transparent,#000 40%)}
+main.v4 .sd-rule::after{content:"";position:absolute;top:50%;width:6px;height:6px;margin-top:-3px;background:#d9bd7c;transform:rotate(45deg)}
+main.v4 .sd-rule.l::after{right:0}main.v4 .sd-rule.r::after{left:0}
+main.v4 .q-mead-end,main.v4 .q-mead{display:none!important}
 </style>
 </head>
 <body class="locked">
@@ -1434,6 +1455,78 @@ main.v4:not(.live){content-visibility:hidden}
 
 <div id="stage">
 <main class="v3 v4">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="sg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8e9bd"/><stop offset=".3" stop-color="#d9b46a"/><stop offset=".55" stop-color="#a77c35"/><stop offset=".78" stop-color="#e6c983"/><stop offset="1" stop-color="#8a682b"/></linearGradient>
+<linearGradient id="sg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff4d2"/><stop offset=".45" stop-color="#ddbb72"/><stop offset="1" stop-color="#94702f"/></linearGradient>
+<radialGradient id="sgm" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#eee8dc"/><stop offset="1" stop-color="#a99a80"/></radialGradient>
+<style>.lb{fill:url(#sg1);stroke:#7a5a22;stroke-width:.6}.lb2{fill:url(#sg2);stroke:#7a5a22;stroke-width:.5}.gm{fill:url(#sgm);stroke:#8c6a2c;stroke-width:.3}</style>
+<g id="fl"><circle r="3.2" class="lb2"/><g class="lb2"><circle cx="0.00" cy="-4.20" r="2.4"/><circle cx="3.99" cy="-1.30" r="2.4"/><circle cx="2.47" cy="3.40" r="2.4"/><circle cx="-2.47" cy="3.40" r="2.4"/><circle cx="-3.99" cy="-1.30" r="2.4"/></g><circle r="2.1" class="gm"/></g>
+<symbol id="sdSiger" viewBox="0 -6 240 130">
+<circle cx="14.6" cy="103.3" r="6.1" class="lb"/>
+<circle cx="28.8" cy="94.7" r="6.4" class="lb"/>
+<circle cx="43.5" cy="81.1" r="6.8" class="lb"/>
+<circle cx="58.3" cy="65.1" r="7.2" class="lb"/>
+<circle cx="73.2" cy="48.4" r="7.5" class="lb"/>
+<circle cx="88.1" cy="32.5" r="7.9" class="lb"/>
+<circle cx="103.3" cy="19.1" r="8.3" class="lb"/>
+<circle cx="120.4" cy="11.0" r="8.6" class="lb"/>
+<circle cx="136.7" cy="19.2" r="8.3" class="lb"/>
+<circle cx="151.9" cy="32.5" r="7.9" class="lb"/>
+<circle cx="166.8" cy="48.4" r="7.5" class="lb"/>
+<circle cx="181.7" cy="65.1" r="7.2" class="lb"/>
+<circle cx="196.5" cy="81.1" r="6.8" class="lb"/>
+<circle cx="211.2" cy="94.7" r="6.4" class="lb"/>
+<circle cx="225.3" cy="103.3" r="6.1" class="lb"/>
+<path d="M12.0 106.0 L15.7 105.2 L19.3 103.7 L23.0 101.6 L26.6 99.2 L30.3 96.4 L34.0 93.4 L37.6 90.1 L41.3 86.6 L44.9 83.0 L48.6 79.2 L52.3 75.3 L55.9 71.4 L59.6 67.3 L63.3 63.3 L66.9 59.2 L70.6 55.1 L74.2 51.1 L77.9 47.1 L81.6 43.2 L85.2 39.4 L88.9 35.7 L92.5 32.1 L96.2 28.7 L99.9 25.6 L103.5 22.6 L107.2 19.9 L110.8 17.6 L114.5 15.7 L118.2 14.3 L121.8 14.3 L125.5 15.7 L129.2 17.6 L132.8 19.9 L136.5 22.6 L140.1 25.6 L143.8 28.7 L147.5 32.1 L151.1 35.7 L154.8 39.4 L158.4 43.2 L162.1 47.1 L165.8 51.1 L169.4 55.1 L173.1 59.2 L176.7 63.3 L180.4 67.3 L184.1 71.4 L187.7 75.3 L191.4 79.2 L195.1 83.0 L198.7 86.6 L202.4 90.1 L206.0 93.4 L209.7 96.4 L213.4 99.2 L217.0 101.6 L220.7 103.7 L224.3 105.2 L228.0 106.0 Z" class="lb"/>
+<circle cx="36.1" cy="104.0" r="4.5" class="lb2"/>
+<circle cx="52.2" cy="93.6" r="4.8" class="lb2"/>
+<circle cx="68.6" cy="77.4" r="5.2" class="lb2"/>
+<circle cx="85.2" cy="59.7" r="5.6" class="lb2"/>
+<circle cx="102.0" cy="43.7" r="6.0" class="lb2"/>
+<circle cx="120.3" cy="33.8" r="6.3" class="lb2"/>
+<circle cx="138.0" cy="43.7" r="6.0" class="lb2"/>
+<circle cx="154.8" cy="59.7" r="5.6" class="lb2"/>
+<circle cx="171.4" cy="77.4" r="5.2" class="lb2"/>
+<circle cx="187.8" cy="93.6" r="4.8" class="lb2"/>
+<circle cx="203.8" cy="104.0" r="4.5" class="lb2"/>
+<path d="M34.0 106.0 L36.9 105.4 L39.8 104.2 L42.7 102.7 L45.7 100.8 L48.6 98.7 L51.5 96.4 L54.4 93.9 L57.3 91.3 L60.2 88.5 L63.2 85.6 L66.1 82.7 L69.0 79.6 L71.9 76.6 L74.8 73.5 L77.7 70.4 L80.6 67.3 L83.6 64.2 L86.5 61.2 L89.4 58.2 L92.3 55.3 L95.2 52.5 L98.1 49.8 L101.1 47.2 L104.0 44.8 L106.9 42.6 L109.8 40.5 L112.7 38.7 L115.6 37.3 L118.5 36.2 L121.5 36.2 L124.4 37.3 L127.3 38.7 L130.2 40.5 L133.1 42.6 L136.0 44.8 L138.9 47.2 L141.9 49.8 L144.8 52.5 L147.7 55.3 L150.6 58.2 L153.5 61.2 L156.4 64.2 L159.4 67.3 L162.3 70.4 L165.2 73.5 L168.1 76.6 L171.0 79.6 L173.9 82.7 L176.8 85.6 L179.8 88.5 L182.7 91.3 L185.6 93.9 L188.5 96.4 L191.4 98.7 L194.3 100.8 L197.3 102.7 L200.2 104.2 L203.1 105.4 L206.0 106.0 Z" class="lb2"/>
+<path d="M58.0 106.0 L60.1 105.6 L62.2 104.8 L64.3 103.7 L66.4 102.5 L68.5 101.0 L70.6 99.4 L72.7 97.7 L74.8 95.9 L76.9 94.0 L79.0 92.0 L81.1 90.0 L83.2 87.9 L85.3 85.8 L87.4 83.7 L89.5 81.6 L91.6 79.5 L93.7 77.4 L95.8 75.3 L97.9 73.2 L100.0 71.2 L102.1 69.3 L104.2 67.5 L106.3 65.7 L108.4 64.0 L110.5 62.5 L112.6 61.1 L114.7 59.9 L116.8 58.9 L118.9 58.2 L121.1 58.2 L123.2 58.9 L125.3 59.9 L127.4 61.1 L129.5 62.5 L131.6 64.0 L133.7 65.7 L135.8 67.5 L137.9 69.3 L140.0 71.2 L142.1 73.2 L144.2 75.3 L146.3 77.4 L148.4 79.5 L150.5 81.6 L152.6 83.7 L154.7 85.8 L156.8 87.9 L158.9 90.0 L161.0 92.0 L163.1 94.0 L165.2 95.9 L167.3 97.7 L169.4 99.4 L171.5 101.0 L173.6 102.5 L175.7 103.7 L177.8 104.8 L179.9 105.6 L182.0 106.0 Z" class="lb"/>
+<circle cx="20.6" cy="107.0" r="1.32" class="gm"/>
+<circle cx="37.2" cy="94.5" r="1.39" class="gm"/>
+<circle cx="53.8" cy="77.7" r="1.47" class="gm"/>
+<circle cx="70.3" cy="59.4" r="1.54" class="gm"/>
+<circle cx="86.9" cy="41.7" r="1.61" class="gm"/>
+<circle cx="103.4" cy="26.7" r="1.69" class="gm"/>
+<circle cx="120.0" cy="18.0" r="1.76" class="gm"/>
+<circle cx="136.6" cy="26.7" r="1.69" class="gm"/>
+<circle cx="153.1" cy="41.7" r="1.61" class="gm"/>
+<circle cx="169.7" cy="59.4" r="1.54" class="gm"/>
+<circle cx="186.2" cy="77.7" r="1.47" class="gm"/>
+<circle cx="202.8" cy="94.5" r="1.39" class="gm"/>
+<circle cx="219.4" cy="107.0" r="1.32" class="gm"/>
+<circle cx="40.9" cy="107.2" r="1.15" class="gm"/>
+<circle cx="60.7" cy="91.6" r="1.25" class="gm"/>
+<circle cx="80.4" cy="71.0" r="1.35" class="gm"/>
+<circle cx="100.2" cy="51.4" r="1.44" class="gm"/>
+<circle cx="120.0" cy="39.5" r="1.54" class="gm"/>
+<circle cx="139.8" cy="51.4" r="1.44" class="gm"/>
+<circle cx="159.6" cy="71.0" r="1.35" class="gm"/>
+<circle cx="179.3" cy="91.6" r="1.25" class="gm"/>
+<circle cx="199.1" cy="107.2" r="1.15" class="gm"/>
+<path d="M120 64 C126 66 130 76 128 86 C126 94 122 98 120 100 C118 98 114 94 112 86 C110 76 114 66 120 64Z" class="lb2"/>
+<circle cx="120" cy="82" r="5" class="gm"/>
+<g fill="none" stroke="#6f511d" stroke-width=".9" stroke-linecap="round" opacity=".75">
+<path d="M98 98 C92 92 94 84 101 84 C106 84 107 90 103 92 C100 93 99 90 101 89"/>
+<path d="M142 98 C148 92 146 84 139 84 C134 84 133 90 137 92 C140 93 141 90 139 89"/>
+<path d="M84 100 C76 98 74 90 80 88 C84 87 86 91 83 93"/><path d="M156 100 C164 98 166 90 160 88 C156 87 154 91 157 93"/>
+<path d="M108 74 C104 68 108 62 113 64"/><path d="M132 74 C136 68 132 62 127 64"/>
+</g>
+<g fill="none" stroke="#fff1c6" stroke-width=".6" opacity=".7">
+<path d="M98.6 97 C93.5 91.5 95.5 85 101 85"/><path d="M141.4 97 C146.5 91.5 144.5 85 139 85"/></g>
+<use href="#fl" x="120" y="9"/><use href="#fl" x="66.0" y="54.2" transform="scale(1)"/><use href="#fl" x="174.0" y="54.2"/>
+<path d="M8 103 C60 108 90 109 120 109 C150 109 180 108 232 103 L232 110 C180 115 150 116 120 116 C90 116 60 115 8 110Z" class="lb"/>
+<circle cx="24" cy="110.4" r="1.3" class="gm"/><circle cx="36" cy="110.9" r="1.3" class="gm"/><circle cx="48" cy="111.4" r="1.3" class="gm"/><circle cx="60" cy="111.7" r="1.3" class="gm"/><circle cx="72" cy="112.1" r="1.3" class="gm"/><circle cx="84" cy="112.3" r="1.3" class="gm"/><circle cx="96" cy="112.5" r="1.3" class="gm"/><circle cx="108" cy="112.6" r="1.3" class="gm"/><circle cx="120" cy="112.6" r="1.3" class="gm"/><circle cx="132" cy="112.6" r="1.3" class="gm"/><circle cx="144" cy="112.5" r="1.3" class="gm"/><circle cx="156" cy="112.3" r="1.3" class="gm"/><circle cx="168" cy="112.1" r="1.3" class="gm"/><circle cx="180" cy="111.7" r="1.3" class="gm"/><circle cx="192" cy="111.4" r="1.3" class="gm"/><circle cx="204" cy="110.9" r="1.3" class="gm"/><circle cx="216" cy="110.4" r="1.3" class="gm"/>
+</symbol></defs></svg>
 
   <!-- A · KOLASE PEMBUKA: rumah → surat → piringan → kartu nama → kartu tanggal -->
   <section id="hero" class="q-hero">
@@ -1444,7 +1537,7 @@ main.v4:not(.live){content-visibility:hidden}
     </div>
     <div class="q-namewrap">
       <article class="q-archcard q-name rv q-drop">
-        <img class="q-seal" src="assets/v5/seal.webp" alt="" aria-hidden="true" draggable="false">
+        <svg class="sd-siger sd-card" viewBox="0 -6 240 130" aria-hidden="true"><use href="#sdSiger"/></svg>
         <p class="k-lab">The Wedding of</p>
         <h1 class="k-names"><span data-name="a"></span><i>&amp;</i><span data-name="b"></span></h1>
         <p class="q-aksara" lang="su" title="Dhila jeung Fahmi dalam aksara Sunda">ᮓᮤᮜ ᮏᮩᮀ ᮖᮠ᮪ᮙᮤ</p>
@@ -1470,7 +1563,7 @@ main.v4:not(.live){content-visibility:hidden}
         <button type="button" id="plBack" hidden></button><button type="button" id="plFwd" hidden></button>
       </div>
     </div>
-    <div class="q-mead rv q-mead-hero" aria-hidden="true"><img class="m-body" src="assets/m/a-body.webp" width="760" height="389" alt="" loading="lazy" decoding="async" draggable="false"><img class="m-fringe" src="assets/m/a-fringe.webp" width="760" height="389" alt="" loading="lazy" decoding="async" draggable="false"></div>
+    <div class="sd-div rv" aria-hidden="true"><span class="sd-rule l"></span><svg class="sd-mini" viewBox="0 -6 240 130"><use href="#sdSiger"/></svg><span class="sd-rule r"></span></div>
   </section>
 
   <!-- B · AYAT: kartu katun, sudut bunga pastel, setangkai mawar biru rebah -->
@@ -1488,13 +1581,14 @@ main.v4:not(.live){content-visibility:hidden}
 
   <!-- C · MEMPELAI: potret + kartu nama yang diselipkan di bawahnya -->
   <section class="q-sec q-couple">
+    <svg class="sd-siger sd-head rv" viewBox="0 -6 240 130" aria-hidden="true"><use href="#sdSiger"/></svg>
     <p class="k-lab rv">Mempelai</p>
     <h2 class="k-h2 rv">Dua Keluarga, Satu Niat Baik</h2>
     <p class="k-lead rv">Maha Suci Allah SWT yang telah menciptakan makhluk-Nya berpasang-pasangan. Ya Allah, perkenankanlah kami menikahkan putra-putri kami.</p>
     <p class="q-hint rv">Ketuk potret untuk menabur kelopak bunga</p>
     <div class="q-people" id="people"></div>
     <p class="k-lead q-doa rv">Untuk mengikuti sunnah Rasul-Mu dalam membentuk keluarga yang sakinah, mawaddah, warahmah. Berilah keturunan yang sholeh/sholehah dan taat kepada Allah SWT, serta berbakti kepada kedua orang tua.</p>
-    <div class="q-mead rv" aria-hidden="true"><img class="m-body" src="assets/m/b-body.webp" width="760" height="389" alt="" loading="lazy" decoding="async" draggable="false"><img class="m-fringe" src="assets/m/b-fringe.webp" width="760" height="389" alt="" loading="lazy" decoding="async" draggable="false"></div>
+    <div class="sd-div rv" aria-hidden="true"><span class="sd-rule l"></span><svg class="sd-mini" viewBox="0 -6 240 130"><use href="#sdSiger"/></svg><span class="sd-rule r"></span></div>
   </section>
 
   <!-- D · ACARA: bidang dusty blue, kartu-kartu kertas di atasnya -->
@@ -1532,13 +1626,13 @@ main.v4:not(.live){content-visibility:hidden}
     <div class="q-doves rv" aria-hidden="true"><img class="d1" src="assets/v10/dove15.webp" alt="" loading="lazy" draggable="false"><img class="d2" src="assets/v10/dove7.webp" alt="" loading="lazy" draggable="false"></div>
     <div class="q-closewrap">
       <article class="q-archcard q-closecard rv q-drop">
-        <img class="q-bowtie" loading="lazy" src="assets/v5/ribbon-thin.webp" alt="" aria-hidden="true" draggable="false">
+        <svg class="sd-siger sd-card" viewBox="0 -6 240 130" aria-hidden="true"><use href="#sdSiger"/></svg>
         <p class="k-lead">Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>
         <blockquote class="k-hadits"><p>&ldquo;Semoga Allah memberkahi engkau di waktu lapang maupun di waktu sempit, dan semoga Allah (senantiasa) mengumpulkan kalian berdua dalam kebaikan.&rdquo;</p><cite>HR. Abu Dawud</cite></blockquote>
         <p class="k-salam-t">Wassalamu&rsquo;alaikum Warahmatullahi Wabarakatuh</p>
         <p class="k-tq">Terima kasih</p>
       </article>
-      <img class="q-lay q-lay-close rv q-drop" style="--rd:.3s" loading="lazy" src="assets/v6/meadow-b.webp" width="900" height="349" alt="" aria-hidden="true" draggable="false">
+      
     </div>
     <article class="q-paper q-famcard rv q-drop">
       <p class="k-lab">Kami yang berbahagia</p>
@@ -1590,7 +1684,7 @@ main.v4:not(.live){content-visibility:hidden}
       <button type="button" class="k-btn sm q-more" id="wishMore" hidden>Lihat ucapan lainnya</button>
     </div>
     <p class="k-foot"><span data-name="a"></span> &amp; <span data-name="b"></span> · <span data-date-short></span></p>
-    <div class="q-mead rv q-mead-end" aria-hidden="true"><img class="m-body" src="assets/m/c-body.webp" width="760" height="389" alt="" loading="lazy" decoding="async" draggable="false"><img class="m-fringe" src="assets/m/c-fringe.webp" width="760" height="389" alt="" loading="lazy" decoding="async" draggable="false"></div>
+    <div class="sd-div rv" aria-hidden="true"><span class="sd-rule l"></span><svg class="sd-mini" viewBox="0 -6 240 130"><use href="#sdSiger"/></svg><span class="sd-rule r"></span></div>
   </section>
 
 </main>
