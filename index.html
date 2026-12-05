@@ -1505,6 +1505,42 @@ main.v4 .sd-candle.l{left:-14px}main.v4 .sd-candle.r{right:-14px;scale:-1 1}
 main.v4 .q-event .q-cd{width:74%!important;margin-left:auto!important;margin-right:auto!important}
 main.v4 .q-event{padding-top:132px!important}
 main.v4 .sd-candle{width:84px;bottom:-10px}
+
+/* ===== v3: satu gaya nyata, tekstur dikurangi, sawer ===== */
+main.v4 .sd-pfl{position:absolute;z-index:3;pointer-events:none;height:auto;filter:drop-shadow(0 8px 8px rgba(60,40,40,.22));transform-origin:50% 100%;animation:kCres 6s ease-in-out infinite}
+main.v4 .sd-pfl.b{width:150%;left:-25%;bottom:-34px}
+main.v4 .sd-pfl.g{width:118%;left:-12%;bottom:-40px}
+main.v4 .q-frame.rustle .sd-pfl{animation:kRustle .8s ease-out}
+main.v4 .q-corner{filter:drop-shadow(0 8px 8px rgba(60,40,40,.2))!important}
+main.v4 .q-corner-ayat{width:62%!important;right:-12%!important;top:-58px!important}
+main.v4 .q-corner-venue{rotate:0deg!important;width:70%!important;left:-14%!important;bottom:-46px!important}
+/* tekstur: latar cukup batik samar, strip batik di kartu dihapus */
+main.v4 #hero,main.v4 .q-rsvp{background:linear-gradient(180deg,rgba(250,246,238,.62),rgba(250,246,238,.45)),url(assets/sd/mm-ivory.jpg) center top/100% auto repeat-y!important}
+main.v4 .q-couple{background:linear-gradient(180deg,rgba(250,246,238,.62),rgba(250,246,238,.45)),url(assets/sd/mm-ivory.jpg) center top/100% auto repeat-y!important}
+main.v4 .q-ayat,main.v4 .q-close{background:linear-gradient(180deg,rgba(248,240,238,.55),rgba(248,240,238,.4)),url(assets/sd/mm-blush.jpg) center top/100% auto repeat-y!important}
+main.v4 .q-card::before,main.v4 .q-tag::before{display:none!important}
+main.v4 .q-ticket{border-top:0!important;border-image:none!important}
+:root{--sd-panel:#FBF7EE}
+/* 3. kartu penutup tidak kosong */
+main.v4 .q-closecard{padding:70px 26px 56px!important}
+main.v4 .sd-candle{bottom:-26px!important}
+main.v4 .q-wish-empty{list-style:none;display:flex;flex-direction:column;align-items:center;gap:8px;padding:26px 20px;background:#FBF7EE;border:11px solid transparent;border-image:url(assets/sd/any-rose-s.jpg) 40 round;box-shadow:inset 0 0 0 1px #C2A062,0 10px 20px -10px rgba(70,50,40,.3);text-align:center;font:italic 400 16px/1.5 var(--f-ital);color:var(--k-txt)}
+main.v4 .q-wish-empty b{font:400 34px/1 var(--f-script);color:var(--k-ink);font-style:normal}
+/* 5. hierarki judul: label jadi script emas */
+main.v4 .q-sec>.k-lab:first-of-type,main.v4 .q-couple>.k-lab{font:400 34px/1 var(--f-script)!important;letter-spacing:0!important;text-transform:none!important;color:#A9823F!important;margin-bottom:2px}
+main.v4 .q-event>.k-lab{color:#EBD7A6!important}
+main.v4 .q-aksara{font-size:20px!important;letter-spacing:.12em;color:#A9823F!important;margin-top:6px}
+/* 6. kartu alamat */
+main.v4 .sd-venue-ic{display:block;width:92px;height:auto;margin:-4px auto 6px;filter:drop-shadow(0 6px 6px rgba(60,40,40,.18))}
+/* sawer */
+main.v4 .sd-sawer{position:absolute;z-index:5;left:var(--x);top:18%;pointer-events:none;opacity:0;scale:var(--s);animation:kSawer var(--dur) cubic-bezier(.4,.1,.7,1) var(--dl) forwards}
+main.v4 .sd-sawer.coin{width:15px;height:15px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3c4 0 18%,#e2c06c 40%,#a77d2f 75%,#7d5a1f);box-shadow:inset 0 0 0 1.5px rgba(125,90,31,.6),0 2px 3px rgba(0,0,0,.25)}
+main.v4 .sd-sawer.coin::after{content:"";position:absolute;inset:5px;border:1px solid rgba(125,90,31,.55);border-radius:2px;transform:rotate(45deg)}
+main.v4 .sd-sawer.rice{width:4px;height:8px;border-radius:50%;background:linear-gradient(#f9df6a,#e0b52c);box-shadow:0 1px 1px rgba(0,0,0,.15)}
+main.v4 .sd-sawer.flw{width:9px;height:9px;border-radius:50% 0;background:#fffaf0;box-shadow:0 1px 2px rgba(0,0,0,.18)}
+@keyframes kSawer{0%{opacity:0;transform:translate(0,-30px) rotate(var(--r0))}12%{opacity:1}100%{opacity:0;transform:translate(var(--dx),260px) rotate(calc(var(--r0) + 540deg))}}
+@media (prefers-reduced-motion:reduce){main.v4 .sd-pfl{animation:none!important}}
+main.v4 .q-event>.k-lab{color:#F4E4BC!important;text-shadow:0 1px 6px rgba(40,50,80,.5)}
 </style>
 <g id="fl"><circle r="3.2" class="lb2"/><g class="lb2"><circle cx="0.00" cy="-4.20" r="2.4"/><circle cx="3.99" cy="-1.30" r="2.4"/><circle cx="2.47" cy="3.40" r="2.4"/><circle cx="-2.47" cy="3.40" r="2.4"/><circle cx="-3.99" cy="-1.30" r="2.4"/></g><circle r="2.1" class="gm"/></g>
 <symbol id="sdSiger" viewBox="0 -6 240 130">
@@ -1615,7 +1651,7 @@ main.v4 .sd-candle{width:84px;bottom:-10px}
   <!-- B · AYAT: kartu katun, sudut bunga pastel, setangkai mawar biru rebah -->
   <section class="q-sec q-ayat">
     <div class="q-sheetwrap">
-      <img class="q-corner q-corner-ayat rv q-drop" loading="lazy" src="assets/v8/corner-ayat.webp" alt="" aria-hidden="true" draggable="false">
+      <img class="q-corner q-corner-ayat rv q-drop" loading="lazy" src="assets/sd/fl-corner.webp" alt="" aria-hidden="true" draggable="false">
       <figure class="q-cotton q-sheet rv q-drop">
         <p class="k-ar" lang="ar">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ۚ إِنَّ فِي ذَٰلِكَ لَآيَاتٍ لِّقَوْمٍ يَتَفَكَّرُونَ</p>
         <blockquote>Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang. Sungguh, pada yang demikian itu benar-benar terdapat tanda-tanda bagi kaum yang berpikir.</blockquote>
@@ -1631,7 +1667,7 @@ main.v4 .sd-candle{width:84px;bottom:-10px}
     <p class="k-lab rv">Mempelai</p>
     <h2 class="k-h2 rv">Dua Keluarga, Satu Niat Baik</h2>
     <p class="k-lead rv">Maha Suci Allah SWT yang telah menciptakan makhluk-Nya berpasang-pasangan. Ya Allah, perkenankanlah kami menikahkan putra-putri kami.</p>
-    <p class="q-hint rv">Ketuk potret untuk menabur kelopak bunga</p>
+    <p class="q-hint rv">Ketuk potret untuk nyawer — menabur koin &amp; beras kuning</p>
     <div class="q-people" id="people"></div>
     <p class="k-lead q-doa rv">Untuk mengikuti sunnah Rasul-Mu dalam membentuk keluarga yang sakinah, mawaddah, warahmah. Berilah keturunan yang sholeh/sholehah dan taat kepada Allah SWT, serta berbakti kepada kedua orang tua.</p>
     <div class="sd-div rv" aria-hidden="true"><span class="sd-rule l"></span><span class="sd-knot"><i></i><i></i><i></i></span><span class="sd-rule r"></span></div>
@@ -1656,6 +1692,7 @@ main.v4 .sd-candle{width:84px;bottom:-10px}
     <div class="q-venuewrap">
       <article class="q-post q-venue rv q-drop">
         <div class="q-post-h"><span>Kartu Pos</span><span class="q-post-box" aria-hidden="true"></span></div>
+        <img class="sd-venue-ic" src="assets/house.webp" alt="" aria-hidden="true" loading="lazy" draggable="false">
         <p class="k-lab">Bertempat di</p>
         <p class="q-venue-n" id="evPlace"></p>
         <p class="q-venue-a" id="evAddr"></p>
@@ -1665,7 +1702,7 @@ main.v4 .sd-candle{width:84px;bottom:-10px}
         </div>
       </article>
       <div class="q-stamp" id="stamp" aria-hidden="true"></div>
-      <img class="q-corner q-corner-venue rv q-drop" style="--rd:.3s" loading="lazy" src="assets/v8/corner-venue.webp" alt="" aria-hidden="true" draggable="false">
+      <img class="q-corner q-corner-venue rv q-drop" style="--rd:.3s" loading="lazy" src="assets/sd/fl-garland.webp" alt="" aria-hidden="true" draggable="false">
     </div>
   </section>
 
@@ -1691,7 +1728,7 @@ main.v4 .sd-candle{width:84px;bottom:-10px}
 
   <!-- H · RSVP & UCAPAN: paling bawah, setelah terima kasih -->
   <section class="q-sec q-rsvp">
-    <p class="k-lab rv">RSVP</p>
+    <p class="k-lab rv">Doa Restu</p>
     <h2 class="k-h2 rv">Kehadiran &amp; Ucapan</h2>
     <p class="k-lead rv">Konfirmasi kehadiran dan titipkan doa terbaikmu untuk kedua mempelai.</p>
     <div class="q-formwrap">
@@ -2044,10 +2081,9 @@ const people = $('#people');
 [A, B].forEach((p, i) => {
   const art = document.createElement('article'); art.className = `q-person ${i ? 'q-g' : 'q-b'}`;
   const ph = p === CONFIG.wanita ? 'bride' : 'groom', cr = i ? 'groom' : 'bride';
-  art.innerHTML = `<div class="q-frame rv q-drop" role="button" tabindex="0" aria-label="Taburkan kelopak bunga untuk ${p.nick}">
-      <img class="q-cres q-cres-b" src="assets/v9/g-${cr}-back.webp" alt="" aria-hidden="true" loading="lazy" draggable="false">
+  art.innerHTML = `<div class="q-frame rv q-drop" role="button" tabindex="0" aria-label="Sawer untuk ${p.nick}">
       <img class="q-ph" src="assets/${ph}.webp" alt="Potret ${p.nick}" decoding="async" loading="lazy" draggable="false">
-      <img class="q-cres q-cres-f" src="assets/v9/g-${cr}-front.webp" alt="" aria-hidden="true" loading="lazy" draggable="false">
+      <img class="sd-pfl ${i ? 'g' : 'b'}" src="assets/sd/${i ? 'fl-corner' : 'fl-garland'}.webp" alt="" aria-hidden="true" loading="lazy" draggable="false">
     </div>
     <div class="q-card q-ptag rv q-drop" style="--rd:.2s"><p class="k-lab">${p === CONFIG.wanita ? 'The Bride' : 'The Groom'}</p>
     <h3 class="k-nick"></h3><p class="k-full"></p></div>`;
@@ -2061,14 +2097,13 @@ $$('.q-frame').forEach((f, i) => {
   const go = () => {
     f.classList.remove('rustle'); void f.offsetWidth; f.classList.add('rustle');
     if (reduce) return;
-    const kinds = petalSet[i ? 'groom' : 'bride'];
-    for (let k = 0; k < 14; k++) {
-      const pe = document.createElement('img'); pe.className = 'q-petal'; pe.alt = ''; pe.setAttribute('aria-hidden', 'true');
-      pe.src = `assets/v8/petal-${kinds[k % 3]}.webp`;
-      pe.style.setProperty('--x', (Math.random() * 100).toFixed(1) + '%'); pe.style.setProperty('--dx', ((Math.random() - .5) * 120).toFixed(0) + 'px');
-      pe.style.setProperty('--r0', (Math.random() * 360).toFixed(0) + 'deg'); pe.style.setProperty('--dur', (1.6 + Math.random() * 1.4).toFixed(2) + 's');
-      pe.style.setProperty('--dl', (Math.random() * .35).toFixed(2) + 's'); pe.style.setProperty('--s', (.6 + Math.random() * .6).toFixed(2));
-      f.appendChild(pe); setTimeout(() => pe.remove(), 3600);
+    for (let k = 0; k < 26; k++) {
+      const t = k % 13 < 6 ? 'coin' : k % 13 < 11 ? 'rice' : 'flw';
+      const pe = document.createElement('i'); pe.className = 'sd-sawer ' + t; pe.setAttribute('aria-hidden', 'true');
+      pe.style.setProperty('--x', (8 + Math.random() * 84).toFixed(1) + '%'); pe.style.setProperty('--dx', ((Math.random() - .5) * 140).toFixed(0) + 'px');
+      pe.style.setProperty('--r0', (Math.random() * 360).toFixed(0) + 'deg'); pe.style.setProperty('--dur', (1.3 + Math.random() * 1.1).toFixed(2) + 's');
+      pe.style.setProperty('--dl', (Math.random() * .45).toFixed(2) + 's'); pe.style.setProperty('--s', (.7 + Math.random() * .5).toFixed(2));
+      f.appendChild(pe); setTimeout(() => pe.remove(), 3400);
     }
   };
   f.addEventListener('click', go);
@@ -2507,7 +2542,7 @@ function renderWishes() {
   const list = wishes.slice().sort((x, y) => y.t - x.t);
   $('#wishCount').textContent = list.length ? `${list.length} ucapan` : '';
   wishBox.innerHTML = list.length ? list.slice(0, shown).map(w => `<li class="q-wish"><div class="q-wish-h"><b>${esc(w.name)}</b><span class="q-badge ${w.att === 'Hadir' ? 'y' : 'n'}">${w.att === 'Hadir' ? 'Hadir' : 'Berhalangan'}</span></div><p>${esc(w.msg)}</p><time>${ago(w.t)}</time></li>`).join('')
-    : '<li class="q-wish-empty">Belum ada ucapan. Jadilah yang pertama mengirim doa untuk kedua mempelai.</li>';
+    : '<li class="q-wish-empty"><span class="sd-knot"><i></i><i></i><i></i></span><b>Wilujeng sumping</b><span>Belum ada ucapan. Jadilah yang pertama mengirim doa untuk kedua mempelai.</span></li>';
   $('#wishMore').hidden = list.length <= shown;
 }
 $('#wishMore').onclick = () => { shown += 6; renderWishes(); };
