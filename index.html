@@ -1639,7 +1639,7 @@ main.v4 .q-event>.k-lab{color:#F4E4BC!important;text-shadow:0 1px 6px rgba(40,50
       <button type="button" class="q-vinyl" id="plBtn" aria-label="Putar lagu"><img src="assets/v5/vinyl.webp" alt="" draggable="false"></button>
       <div class="q-tag rv q-drop">
         <p class="q-tag-t">Berpayung Tuhan</p>
-        <p class="q-tag-a">ketuk piringan untuk memutar</p>
+        <p class="q-tag-a">Musik latar</p>
         <div class="k-pl-bar" aria-hidden="true"><i id="plProg"></i></div>
         <div class="k-pl-time" aria-hidden="true"><span id="plCur">0:00</span><span id="plDur">1:11</span></div>
         <button type="button" id="plBack" hidden></button><button type="button" id="plFwd" hidden></button>
@@ -1665,11 +1665,8 @@ main.v4 .q-event>.k-lab{color:#F4E4BC!important;text-shadow:0 1px 6px rgba(40,50
   <section class="q-sec q-couple">
     <img class="sd-curtain" src="assets/sd/curtain-rose.webp" width="900" height="848" alt="" aria-hidden="true" loading="lazy" draggable="false">
     <p class="k-lab rv">Mempelai</p>
-    <h2 class="k-h2 rv">Dua Keluarga, Satu Niat Baik</h2>
-    <p class="k-lead rv">Maha Suci Allah SWT yang telah menciptakan makhluk-Nya berpasang-pasangan. Ya Allah, perkenankanlah kami menikahkan putra-putri kami.</p>
-    <p class="q-hint rv">Ketuk potret untuk nyawer — menabur koin &amp; beras kuning</p>
-    <div class="q-people" id="people"></div>
-    <p class="k-lead q-doa rv">Untuk mengikuti sunnah Rasul-Mu dalam membentuk keluarga yang sakinah, mawaddah, warahmah. Berilah keturunan yang sholeh/sholehah dan taat kepada Allah SWT, serta berbakti kepada kedua orang tua.</p>
+        <div class="q-people" id="people"></div>
+    <p class="k-lead q-doa rv">Semoga menjadi keluarga yang sakinah, mawaddah, warahmah.</p>
     <div class="sd-div rv" aria-hidden="true"><span class="sd-rule l"></span><span class="sd-knot"><i></i><i></i><i></i></span><span class="sd-rule r"></span></div>
   </section>
 
@@ -1763,7 +1760,7 @@ main.v4 .q-event>.k-lab{color:#F4E4BC!important;text-shadow:0 1px 6px rgba(40,50
       <img class="q-pen rv q-drop" style="--rd:.35s" loading="lazy" src="assets/v5/pen.webp" alt="" aria-hidden="true" draggable="false">
     </div>
     <div class="q-wall">
-      <button type="button" class="q-angklung" id="angklung" aria-label="Goyangkan angklung"><img class="q-angklung-img" src="assets/r/angklung.webp" width="140" height="300" alt="" loading="lazy" draggable="false"><span>ketuk angklung</span></button>
+      <button type="button" class="q-angklung" id="angklung" aria-label="Angklung"><img class="q-angklung-img" src="assets/r/angklung.webp" width="140" height="300" alt="" loading="lazy" draggable="false"></button>
       <div class="q-wall-h"><p class="k-lab">Ucapan &amp; Doa</p><p class="q-wall-n" id="wishCount"></p></div>
       <div class="q-wall-stat" id="wishStat" aria-live="polite"></div>
       <ul class="q-wishes" id="wishes"></ul>
@@ -2082,8 +2079,9 @@ const people = $('#people');
   const art = document.createElement('article'); art.className = `q-person ${i ? 'q-g' : 'q-b'}`;
   const ph = p === CONFIG.wanita ? 'bride' : 'groom', cr = i ? 'groom' : 'bride';
   art.innerHTML = `<div class="q-frame rv q-drop" role="button" tabindex="0" aria-label="Sawer untuk ${p.nick}">
+      <img class="q-cres q-cres-b" src="assets/v9/g-${cr}-back.webp" alt="" aria-hidden="true" loading="lazy" draggable="false">
       <img class="q-ph" src="assets/${ph}.webp" alt="Potret ${p.nick}" decoding="async" loading="lazy" draggable="false">
-      <img class="sd-pfl ${i ? 'g' : 'b'}" src="assets/sd/${i ? 'fl-corner' : 'fl-garland'}.webp" alt="" aria-hidden="true" loading="lazy" draggable="false">
+      <img class="q-cres q-cres-f" src="assets/v9/g-${cr}-front.webp" alt="" aria-hidden="true" loading="lazy" draggable="false">
     </div>
     <div class="q-card q-ptag rv q-drop" style="--rd:.2s"><p class="k-lab">${p === CONFIG.wanita ? 'The Bride' : 'The Groom'}</p>
     <h3 class="k-nick"></h3><p class="k-full"></p></div>`;
