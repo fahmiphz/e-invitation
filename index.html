@@ -1375,6 +1375,11 @@ main.v4:not(.live){content-visibility:hidden}
 .s2-top .c-date{font:500 15px/1 var(--f-ital);letter-spacing:.28em;color:#6E6280}
 .s2-top .c-date::before,.s2-top .c-date::after{content:"";display:inline-block;width:26px;height:1px;background:#B8955A;vertical-align:middle;margin:0 10px 3px}
 .s2-top{text-shadow:0 0 14px rgba(255,246,246,.95)}
+
+/* sampul: buket stargazer berpita (kiri bawah) & setangkai (kanan atas) */
+.pfl.bl{--fw:auto!important;width:min(40vw,160px,18vh)!important;left:4px!important;bottom:-22px!important;transform:rotate(-6deg)!important;transform-origin:30% 100%}
+.pfl.tr{width:min(44vw,180px)!important;right:-14px!important;top:-6px!important;transform:none!important}
+.pfl img{filter:drop-shadow(2px 6px 6px rgba(120,60,80,.18))}
 </style>
 </head>
 <body class="locked">
@@ -2152,8 +2157,8 @@ function layoutCover() {
 
   /* panel pintu & pita tumpal */
   const fw = Math.round(Math.min(W * .5, H * .26, 250));
-  $('#pnL').innerHTML = panelSVG(W / 2, H, 3, false) + `<div class="pnbg"></div><div class="pfl bl" style="--fw:${fw}px"><img src="assets/r/lily-bl.webp" alt="" draggable="false"></div><div class="pfl tl" style="--fw:${Math.round(fw * .5)}px"><img src="assets/r/lily-tl.webp" alt="" draggable="false"></div>`;
-  $('#pnR').innerHTML = panelSVG(W / 2, H, 8, true) + `<div class="pnbg"></div><div class="pfl tr" style="--fw:${fw}px"><img src="assets/r/lily-tr.webp" alt="" draggable="false"></div><div class="pfl br" style="--fw:${Math.round(fw * .5)}px"><img src="assets/r/lily-br.webp" alt="" draggable="false"></div>`;
+  $('#pnL').innerHTML = panelSVG(W / 2, H, 3, false) + `<div class="pnbg"></div><div class="pfl bl" style="--fw:${fw}px"><img src="assets/r/stargazer.webp" alt="" draggable="false"></div>`;
+  $('#pnR').innerHTML = panelSVG(W / 2, H, 8, true) + `<div class="pnbg"></div><div class="pfl tr" style="--fw:${fw}px"><img src="assets/r/stargazer-one.webp" alt="" draggable="false"></div>`;
   const tum = `<svg xmlns='http://www.w3.org/2000/svg' width='26' height='22' viewBox='0 0 26 22'><path d='M0 0H26L13 20Z' fill='%23E7A3BD'/><path d='M7 0H19L13 9Z' fill='%23FBE4EC'/></svg>`;
   $('#tumpal').style.backgroundImage = `url("data:image/svg+xml;utf8,${tum}")`;
   if (wasOn) ['floraB', 'floraF'].forEach(id => $('#' + id).classList.add('on'));
