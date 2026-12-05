@@ -6,13 +6,14 @@
 <title>Undangan Dhila &amp; Fahmi</title>
 <link rel="icon" href="assets/logo-icon.png">
 <meta name="theme-color" content="#F3E4E4">
-<link rel="preload" href="assets/great-vibes.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/pinyon-script.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="image" href="assets/house.webp">
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Italiana&family=Jost:wght@300;400;500&family=Noto+Sans+Sundanese:wght@400;500&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js')</script>
 <style>
+@font-face{font-family:"Pinyon Script";src:url(assets/pinyon-script.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:"Great Vibes";src:url(assets/great-vibes.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
 :root{
   /* Layout: kolom 460px ala HP di atas bidang motif kawung; gapura janur membelah saat dibuka, bunga mekar per bagian */
@@ -23,7 +24,7 @@
   --f-display:'Italiana','Cormorant Garamond',Georgia,serif;
   --f-body:'Jost',system-ui,-apple-system,'Segoe UI',sans-serif;
   --f-ital:'Cormorant Garamond',Georgia,serif;
-  --f-script:'Great Vibes','Cormorant Garamond',cursive;
+  --f-script:'Pinyon Script','Great Vibes','Cormorant Garamond',cursive;
   --col:460px;
   color-scheme:light;
 }
@@ -1364,6 +1365,16 @@ main.v4>section:not(.inview) *,main.v4>section:not(.inview)::before,main.v4>sect
 main.v4>section:not(.bgon){background-image:none!important}
 #stage:has(#cover.gone)::after{display:none}
 main.v4:not(.live){content-visibility:hidden}
+
+/* halaman 2: langit cat air asli, tanpa pita zigzag & awan buatan */
+.sky{background:#F3DDE3 url(assets/r/sky.jpg) center top/cover no-repeat!important}
+.tumpal,.cloud{display:none!important}
+.s2-top .c-welcome{font:500 11px/1.2 var(--f-ital);letter-spacing:.42em;text-transform:uppercase;color:#7A6A86}
+.s2-top .c-names{font-size:clamp(50px,14.5vw,64px);color:#3A3550;margin:10px 0 4px}
+.s2-top .c-names i{font:italic 400 .5em/1 var(--f-ital);color:#B8955A;margin:0 .1em}
+.s2-top .c-date{font:500 15px/1 var(--f-ital);letter-spacing:.28em;color:#6E6280}
+.s2-top .c-date::before,.s2-top .c-date::after{content:"";display:inline-block;width:26px;height:1px;background:#B8955A;vertical-align:middle;margin:0 10px 3px}
+.s2-top{text-shadow:0 0 14px rgba(255,246,246,.95)}
 </style>
 </head>
 <body class="locked">
