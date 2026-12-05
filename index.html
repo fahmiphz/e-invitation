@@ -141,7 +141,10 @@ svg.flora .fb{transform-origin:50% 100%}
 .panels{position:absolute;inset:0;z-index:7;pointer-events:none}
 .pn{position:absolute;top:0;bottom:0;width:50%;transition:transform 2.1s cubic-bezier(.72,0,.16,1);pointer-events:auto;will-change:transform}
 .pn.l{left:0}.pn.r{right:0}
-.pn svg{display:block;width:100%;height:100%}
+.pn{overflow:hidden}
+.pn svg{position:relative;z-index:1;display:block;width:100%;height:100%}
+.pnbg{position:absolute;top:0;bottom:0;width:200%;background:var(--pnbg,url(assets/r/cv13.jpg)) center/cover no-repeat;pointer-events:none;z-index:0}
+.pn.l .pnbg{left:0}.pn.r .pnbg{right:0}
 .pn::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:url(assets/bg2/paper.webp) center/cover;mix-blend-mode:multiply;opacity:.3}
 .pn.l::after,.pn.r::after{content:"";position:absolute;top:0;bottom:0;width:18px;pointer-events:none;opacity:0;transition:opacity .4s ease}
 #cover.opened1 .pn::after{opacity:1}
@@ -2016,7 +2019,7 @@ function panelSVG(pw, H, seed, mirror) {
   let seam = '';
   for (let k = 0; k < n; k++) { const a = y0 + k * L, b = a + L; seam += `C${f1(xs + A*1.7)} ${f1(a + L*.12)} ${f1(xs + A*1.7)} ${f1(b - L*.12)} ${f1(xs)} ${f1(b)}`; }
   const frame = off => { const x = xs - off, o = off; return `M${m + rr + o} ${m + o}H${x - rr}Q${x} ${m + o} ${x} ${y0}${seam.replace(/(\d+\.?\d*) (\d+\.?\d*)/g, (mm, X, Y) => `${f1(+X - off)} ${Y}`)}Q${x} ${H - m - o} ${x - rr} ${H - m - o}H${m + rr + o}Q${m + o} ${H - m - o} ${m + o} ${y1}V${y0}Q${m + o} ${m + o} ${m + rr + o} ${m + o}Z`; };
-  let g = `<rect width="${pw + 2}" height="${H}" fill="url(#pnBg)"/>`;
+  let g = `<rect width="${pw + 2}" height="${H}" fill="url(#pnBg)" opacity="0"/>`;
   // bunga garis (line-art)
   let art = `<g fill="none" stroke="${pk}" stroke-opacity=".78" stroke-width=".9" stroke-linecap="round">`;
   const spray = (x, y, len, rot) => {
@@ -2137,8 +2140,8 @@ function layoutCover() {
 
   /* panel pintu & pita tumpal */
   const fw = Math.round(Math.min(W * .5, H * .26, 250));
-  $('#pnL').innerHTML = panelSVG(W / 2, H, 3, false) + `<div class="pfl bl" style="--fw:${fw}px"><img src="assets/real/peony-bouquet.webp" alt="" draggable="false"></div><div class="pfl tl" style="--fw:${Math.round(fw * .5)}px"><img src="assets/real/hyd-white.webp" alt="" draggable="false"></div>`;
-  $('#pnR').innerHTML = panelSVG(W / 2, H, 8, true) + `<div class="pfl tr" style="--fw:${fw}px"><img src="assets/real/hyd-blue.webp" alt="" draggable="false"></div><div class="pfl br" style="--fw:${Math.round(fw * .5)}px"><img src="assets/real/peony-white.webp" alt="" draggable="false"></div>`;
+  $('#pnL').innerHTML = panelSVG(W / 2, H, 3, false) + `<div class="pnbg"></div><div class="pfl bl" style="--fw:${fw}px"><img src="assets/real/peony-bouquet.webp" alt="" draggable="false"></div><div class="pfl tl" style="--fw:${Math.round(fw * .5)}px"><img src="assets/real/hyd-white.webp" alt="" draggable="false"></div>`;
+  $('#pnR').innerHTML = panelSVG(W / 2, H, 8, true) + `<div class="pnbg"></div><div class="pfl tr" style="--fw:${fw}px"><img src="assets/real/hyd-blue.webp" alt="" draggable="false"></div><div class="pfl br" style="--fw:${Math.round(fw * .5)}px"><img src="assets/real/peony-white.webp" alt="" draggable="false"></div>`;
   const tum = `<svg xmlns='http://www.w3.org/2000/svg' width='26' height='22' viewBox='0 0 26 22'><path d='M0 0H26L13 20Z' fill='%23E7A3BD'/><path d='M7 0H19L13 9Z' fill='%23FBE4EC'/></svg>`;
   $('#tumpal').style.backgroundImage = `url("data:image/svg+xml;utf8,${tum}")`;
   if (wasOn) ['floraB', 'floraF'].forEach(id => $('#' + id).classList.add('on'));
