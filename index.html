@@ -1402,6 +1402,39 @@ main.v4 .sd-rule.r{-webkit-mask:linear-gradient(270deg,transparent,#000 40%);mas
 main.v4 .sd-rule::after{content:"";position:absolute;top:50%;width:6px;height:6px;margin-top:-3px;background:#d9bd7c;transform:rotate(45deg)}
 main.v4 .sd-rule.l::after{right:0}main.v4 .sd-rule.r::after{left:0}
 main.v4 .q-mead-end,main.v4 .q-mead{display:none!important}
+
+/* ===== Sunda v2: anyaman, kain, janur — kurangi kesan kertas ===== */
+main.v4 #hero,main.v4 .q-rsvp{background:url(assets/sd/bilik-wash.jpg) center top/100% auto repeat-y!important}
+main.v4 .q-couple{background:linear-gradient(180deg,rgba(250,246,238,.6),rgba(250,246,238,.35) 40%,rgba(250,246,238,.6)),url(assets/sd/mm-ivory.jpg) center top/100% auto repeat-y!important}
+:root{--sd-iv:#FBF7EE;--sd-gold:#C2A062;--sd-panel:linear-gradient(rgba(251,247,238,.93),rgba(251,247,238,.93)),url(assets/sd/mm-ivory.jpg) center/260px auto}
+/* kartu berbingkai anyaman bambu */
+main.v4 .q-paper,main.v4 .q-cotton,main.v4 .q-ruled{background:var(--sd-panel)!important;border:11px solid transparent!important;border-image:url(assets/sd/any-rose-s.jpg) 40 round!important;
+ box-shadow:inset 0 0 0 1px var(--sd-gold),inset 0 0 0 5px var(--sd-iv),inset 0 0 0 6px rgba(194,160,98,.55),0 12px 24px -10px rgba(70,50,40,.35)!important;filter:none!important;border-radius:0!important;rotate:0deg!important}
+main.v4 .q-cotton::before,main.v4 .q-cotton::after{display:none}
+main.v4 .q-paper{padding:30px 22px!important}
+main.v4 .q-ruled form,main.v4 .q-ruled .k-result{padding-left:0!important}
+/* kartu kain: gading + pita batik di atas */
+main.v4 .q-card,main.v4 .q-ticket,main.v4 .q-post{background:var(--sd-panel)!important;border-radius:3px!important;rotate:0deg!important;
+ box-shadow:inset 0 0 0 1px rgba(194,160,98,.7),inset 0 0 0 4px var(--sd-iv),inset 0 0 0 5px rgba(194,160,98,.45),0 12px 22px -10px rgba(40,40,60,.35)!important;filter:none!important}
+main.v4 .q-card::before{content:""!important;left:0!important;right:0!important;top:0!important;width:auto!important;height:9px!important;margin:0!important;rotate:0deg!important;border-radius:3px 3px 0 0;
+ background:linear-gradient(#b8955a,#b8955a) 0 100%/100% 1px no-repeat,url(assets/sd/mm-blue.jpg) center/150px auto!important;box-shadow:none!important}
+main.v4 .q-ticket{-webkit-mask:none!important;mask:none!important;width:88%!important;margin-left:auto!important;margin-right:auto!important;border-top:9px solid transparent;border-image:url(assets/sd/mm-blue.jpg) 30 / 9px 0 0 0 stretch}
+main.v4 .q-ticket.t2{margin-top:14px!important}
+main.v4 .q-post-h,main.v4 .q-stamp{display:none!important}
+main.v4 .q-archcard{background:var(--sd-panel)!important;box-shadow:inset 0 0 0 1px rgba(194,160,98,.8),0 14px 26px -12px rgba(70,50,40,.35)!important}
+main.v4 .q-archcard::before{border-color:rgba(194,160,98,.7)!important;inset:7px!important}
+main.v4 .q-archcard::after{content:"";position:absolute;inset:11px;border:1px solid rgba(194,160,98,.4);border-radius:inherit;pointer-events:none}
+main.v4 .q-lace,main.v4 .q-pen{display:none!important}
+/* janur melengkung */
+main.v4 .sd-jn{position:absolute!important;z-index:4;width:62px;height:auto;top:-30px;pointer-events:none;transform-origin:50% 0;animation:kJanur 5s ease-in-out infinite;filter:drop-shadow(2px 6px 5px rgba(120,96,40,.25))}
+main.v4 .sd-jn.l{left:-8px;scale:-1 1}main.v4 .sd-jn.r{right:-8px;animation-delay:-2.4s}
+main.v4 .q-event{position:relative}
+main.v4 .sd-jn.ev{top:18px;width:72px;margin:0!important}main.v4 .sd-jn.ev.l{left:4px}main.v4 .sd-jn.ev.r{right:4px}
+/* pembatas motif anyaman */
+main.v4 .sd-knot{flex:0 0 auto;display:flex;gap:4px;align-items:center}
+main.v4 .sd-knot i{display:block;width:9px;height:9px;background:linear-gradient(135deg,#f1dfae,#b8955a);border:1px solid #9c7a3a;transform:rotate(45deg)}
+main.v4 .sd-knot i:nth-child(2){width:13px;height:13px}
+main.v4 .q-event .sd-knot i{background:linear-gradient(135deg,#f6e9c8,#d3b77c);border-color:#e7d3a4}
 </style>
 </head>
 <body class="locked">
@@ -1459,7 +1492,11 @@ main.v4 .q-mead-end,main.v4 .q-mead{display:none!important}
 <linearGradient id="sg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8e9bd"/><stop offset=".3" stop-color="#d9b46a"/><stop offset=".55" stop-color="#a77c35"/><stop offset=".78" stop-color="#e6c983"/><stop offset="1" stop-color="#8a682b"/></linearGradient>
 <linearGradient id="sg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff4d2"/><stop offset=".45" stop-color="#ddbb72"/><stop offset="1" stop-color="#94702f"/></linearGradient>
 <radialGradient id="sgm" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#eee8dc"/><stop offset="1" stop-color="#a99a80"/></radialGradient>
-<style>.lb{fill:url(#sg1);stroke:#7a5a22;stroke-width:.6}.lb2{fill:url(#sg2);stroke:#7a5a22;stroke-width:.5}.gm{fill:url(#sgm);stroke:#8c6a2c;stroke-width:.3}</style>
+<style>.lb{fill:url(#sg1);stroke:#7a5a22;stroke-width:.6}.lb2{fill:url(#sg2);stroke:#7a5a22;stroke-width:.5}.gm{fill:url(#sgm);stroke:#8c6a2c;stroke-width:.3}main.v4 .q-tag{background:var(--sd-panel)!important;rotate:0deg!important;border-radius:3px;box-shadow:inset 0 0 0 1px rgba(194,160,98,.7),inset 0 0 0 4px var(--sd-iv),inset 0 0 0 5px rgba(194,160,98,.45),0 10px 20px -10px rgba(70,50,40,.35)!important;filter:none!important}
+main.v4 .q-tag::before{background:linear-gradient(#b8955a,#b8955a) 0 100%/100% 1px no-repeat,url(assets/sd/mm-blue.jpg) center/150px auto!important;left:0!important;right:0!important;top:0!important;width:auto!important;height:8px!important;margin:0!important;rotate:0deg!important;box-shadow:none!important;border-radius:3px 3px 0 0}
+main.v4 .q-cd{background:var(--sd-panel)!important;rotate:0deg!important;box-shadow:inset 0 0 0 1px rgba(194,160,98,.7),inset 0 0 0 4px var(--sd-iv),inset 0 0 0 5px rgba(194,160,98,.45),0 12px 22px -10px rgba(40,40,60,.35)!important}
+main.v4 .q-name{rotate:0deg!important}
+</style>
 <g id="fl"><circle r="3.2" class="lb2"/><g class="lb2"><circle cx="0.00" cy="-4.20" r="2.4"/><circle cx="3.99" cy="-1.30" r="2.4"/><circle cx="2.47" cy="3.40" r="2.4"/><circle cx="-2.47" cy="3.40" r="2.4"/><circle cx="-3.99" cy="-1.30" r="2.4"/></g><circle r="2.1" class="gm"/></g>
 <symbol id="sdSiger" viewBox="0 -6 240 130">
 <circle cx="14.6" cy="103.3" r="6.1" class="lb"/>
@@ -1563,7 +1600,7 @@ main.v4 .q-mead-end,main.v4 .q-mead{display:none!important}
         <button type="button" id="plBack" hidden></button><button type="button" id="plFwd" hidden></button>
       </div>
     </div>
-    <div class="sd-div rv" aria-hidden="true"><span class="sd-rule l"></span><svg class="sd-mini" viewBox="0 -6 240 130"><use href="#sdSiger"/></svg><span class="sd-rule r"></span></div>
+    <div class="sd-div rv" aria-hidden="true"><span class="sd-rule l"></span><span class="sd-knot"><i></i><i></i><i></i></span><span class="sd-rule r"></span></div>
   </section>
 
   <!-- B · AYAT: kartu katun, sudut bunga pastel, setangkai mawar biru rebah -->
@@ -1581,20 +1618,20 @@ main.v4 .q-mead-end,main.v4 .q-mead{display:none!important}
 
   <!-- C · MEMPELAI: potret + kartu nama yang diselipkan di bawahnya -->
   <section class="q-sec q-couple">
-    <svg class="sd-siger sd-head rv" viewBox="0 -6 240 130" aria-hidden="true"><use href="#sdSiger"/></svg>
     <p class="k-lab rv">Mempelai</p>
     <h2 class="k-h2 rv">Dua Keluarga, Satu Niat Baik</h2>
     <p class="k-lead rv">Maha Suci Allah SWT yang telah menciptakan makhluk-Nya berpasang-pasangan. Ya Allah, perkenankanlah kami menikahkan putra-putri kami.</p>
     <p class="q-hint rv">Ketuk potret untuk menabur kelopak bunga</p>
     <div class="q-people" id="people"></div>
     <p class="k-lead q-doa rv">Untuk mengikuti sunnah Rasul-Mu dalam membentuk keluarga yang sakinah, mawaddah, warahmah. Berilah keturunan yang sholeh/sholehah dan taat kepada Allah SWT, serta berbakti kepada kedua orang tua.</p>
-    <div class="sd-div rv" aria-hidden="true"><span class="sd-rule l"></span><svg class="sd-mini" viewBox="0 -6 240 130"><use href="#sdSiger"/></svg><span class="sd-rule r"></span></div>
+    <div class="sd-div rv" aria-hidden="true"><span class="sd-rule l"></span><span class="sd-knot"><i></i><i></i><i></i></span><span class="sd-rule r"></span></div>
   </section>
 
   <!-- D · ACARA: bidang dusty blue, kartu-kartu kertas di atasnya -->
   <section class="q-sec q-event">
     <p class="k-lab rv">Hari Bahagia</p>
     <h2 class="k-h2 rv">Waktu &amp; Tempat</h2>
+    <img class="sd-jn ev l" src="assets/v9/janur.webp" alt="" aria-hidden="true" draggable="false" loading="lazy"><img class="sd-jn ev r" src="assets/v9/janur.webp" alt="" aria-hidden="true" draggable="false" loading="lazy">
     <div class="q-cd rv" id="cd" aria-label="Hitung mundur menuju acara">
       <div><b data-u="d">0</b><small>Hari</small></div>
       <div><b data-u="h">0</b><small>Jam</small></div>
@@ -1626,7 +1663,7 @@ main.v4 .q-mead-end,main.v4 .q-mead{display:none!important}
     <div class="q-doves rv" aria-hidden="true"><img class="d1" src="assets/v10/dove15.webp" alt="" loading="lazy" draggable="false"><img class="d2" src="assets/v10/dove7.webp" alt="" loading="lazy" draggable="false"></div>
     <div class="q-closewrap">
       <article class="q-archcard q-closecard rv q-drop">
-        <svg class="sd-siger sd-card" viewBox="0 -6 240 130" aria-hidden="true"><use href="#sdSiger"/></svg>
+        <img class="sd-jn l" src="assets/v9/janur.webp" alt="" aria-hidden="true" draggable="false" loading="lazy"><img class="sd-jn r" src="assets/v9/janur.webp" alt="" aria-hidden="true" draggable="false" loading="lazy">
         <p class="k-lead">Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>
         <blockquote class="k-hadits"><p>&ldquo;Semoga Allah memberkahi engkau di waktu lapang maupun di waktu sempit, dan semoga Allah (senantiasa) mengumpulkan kalian berdua dalam kebaikan.&rdquo;</p><cite>HR. Abu Dawud</cite></blockquote>
         <p class="k-salam-t">Wassalamu&rsquo;alaikum Warahmatullahi Wabarakatuh</p>
@@ -1684,7 +1721,7 @@ main.v4 .q-mead-end,main.v4 .q-mead{display:none!important}
       <button type="button" class="k-btn sm q-more" id="wishMore" hidden>Lihat ucapan lainnya</button>
     </div>
     <p class="k-foot"><span data-name="a"></span> &amp; <span data-name="b"></span> · <span data-date-short></span></p>
-    <div class="sd-div rv" aria-hidden="true"><span class="sd-rule l"></span><svg class="sd-mini" viewBox="0 -6 240 130"><use href="#sdSiger"/></svg><span class="sd-rule r"></span></div>
+    <div class="sd-div rv" aria-hidden="true"><span class="sd-rule l"></span><span class="sd-knot"><i></i><i></i><i></i></span><span class="sd-rule r"></span></div>
   </section>
 
 </main>
