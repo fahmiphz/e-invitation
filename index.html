@@ -1449,6 +1449,19 @@ main.v4 .q-event .sd-knot i{background:linear-gradient(135deg,#f6e9c8,#d3b77c);b
 .lcas{animation:lcasIn 1.8s cubic-bezier(.2,.7,.2,1) both,lcasSway 9s ease-in-out 1.8s infinite alternate}
 .lcas{transform-origin:50% 50%}
 @keyframes lcasSway{from{scale:1 1}to{scale:1.015 1.008}}
+/* ===== cover: vellum + pita satin + segel lilin ===== */
+.s1::before{content:"";position:absolute;left:50%;top:50%;width:min(74vw,290px);height:min(66vh,520px);transform:translate(-50%,-50%);z-index:-1;pointer-events:none;
+ border-radius:145px 145px 10px 10px;background:linear-gradient(180deg,rgba(255,255,255,.42),rgba(255,255,255,.3));
+ -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,.9);
+ box-shadow:0 20px 40px -22px rgba(120,80,90,.3),inset 0 0 0 6px rgba(255,255,255,.22),inset 0 0 0 7px rgba(184,149,90,.28)}
+.s1-line.sd-rb{width:100vw;max-width:none;height:9px;margin:26px 0 0;background:linear-gradient(180deg,#e9b9c4 0,#f7d9df 30%,#fff0f2 45%,#e8b3bf 70%,#d79aa8 100%);
+ box-shadow:0 3px 6px -2px rgba(140,70,90,.3);opacity:1!important;display:flex;align-items:center;justify-content:center;overflow:visible}
+.s1-line.sd-rb::before,.s1-line.sd-rb::after{display:none}
+.s1-seal{position:relative;width:74px;height:74px;padding:0;border:0;background:none;cursor:pointer;pointer-events:auto;filter:drop-shadow(0 6px 6px rgba(90,30,50,.35));animation:sealIn 1s cubic-bezier(.3,1.4,.5,1) .9s both;-webkit-tap-highlight-color:transparent}
+.s1-seal img{width:100%;height:auto;display:block}
+@keyframes sealIn{from{opacity:0;transform:scale(1.4) rotate(-12deg)}to{opacity:1;transform:none}}
+.s1 .c-guest{margin-top:30px}
+@media (max-height:700px){.s1-line.sd-rb{margin-top:18px}.s1-seal{width:54px;height:54px}.s1 .c-guest{margin-top:22px}}
 </style>
 </head>
 <body class="locked">
@@ -1492,7 +1505,7 @@ main.v4 .q-event .sd-knot i{background:linear-gradient(135deg,#f6e9c8,#d3b77c);b
     <div id="flies1" aria-hidden="true"></div>
     <div class="s1">
       <button class="logo-hit" id="openBtn" type="button" aria-label="Buka undangan Dhila dan Fahmi"><img src="assets/r/logo-df-navy.webp" alt="Monogram D F" draggable="false"></button>
-      <div class="s1-line"></div>
+      <div class="s1-line sd-rb"><button class="s1-seal" type="button" aria-label="Buka undangan"><img src="assets/v5/seal.webp" alt="" draggable="false"></button></div>
       <p class="c-guest">Kepada Yth.<strong id="guestName">Bapak/Ibu/Saudara/i</strong></p>
       <p class="s1-hint">Ketuk untuk membuka</p>
     </div>
@@ -2462,6 +2475,7 @@ $('#plFwd').addEventListener('click', () => { bgm.currentTime = Math.min((bgm.du
 document.addEventListener('visibilitychange', () => { if (document.hidden) bgm.pause(); else if (wantMusic && stage > 0) bgm.play().catch(() => {}); });
 $('#openBtn').addEventListener('click', () => { playMusic(); setTimeout(() => mBtn.classList.add('show'), 1200); });
 $('#openBtn').addEventListener('click', openPanels);
+$('.s1-seal').addEventListener('click', () => $('#openBtn').click());
 $('#enterBtn').addEventListener('click', enterHouse);
 $('#doorHit').addEventListener('click', enterHouse);
 
