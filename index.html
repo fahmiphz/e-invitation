@@ -1657,6 +1657,26 @@ main.v4 .q-paper.q-famcard{background:linear-gradient(180deg,rgba(255,255,255,.8
  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 0 0 1px rgba(255,255,255,.7),0 1px 2px rgba(120,60,80,.12),0 18px 28px -14px rgba(120,60,80,.35)!important}
 main.v4 .q-paper.q-famcard{position:relative}
 main.v4 .q-paper.q-famcard::before{content:""!important;display:block!important;position:absolute;left:50%;top:-30px;width:60px;height:62px;margin-left:-30px;background:url(assets/v5/seal.webp) center/contain no-repeat;filter:drop-shadow(0 4px 4px rgba(90,30,50,.35));z-index:2}
+
+/* ===== v7: semua kartu = benda nyata ===== */
+main.v4 .sd-cp{width:100%!important;max-width:420px;margin:0 auto -38px!important;display:block;position:relative;z-index:4}
+/* kertas deckle asli (foto) untuk kartu persegi */
+main.v4 .q-archcard,main.v4 .q-ticket,main.v4 .q-tag{border-radius:0!important;border:18px solid transparent!important;border-image:url(assets/ly/deckle.webp) 40 fill / 18px stretch!important;background:none!important;
+ box-shadow:none!important;filter:drop-shadow(0 1px 1px rgba(60,40,30,.16)) drop-shadow(0 12px 14px rgba(60,40,30,.22))}
+main.v4 .q-archcard::before{inset:6px!important;border-radius:0!important}
+main.v4 .q-ticket::after{inset:4px!important;border-radius:0!important}
+main.v4 .q-ticket{padding:24px 6px 16px!important}
+main.v4 .q-ticket.t1{rotate:-1.6deg!important}main.v4 .q-ticket.t2{rotate:1.4deg!important}
+main.v4 .q-tag{padding:8px 12px!important}
+/* ayat: bingkai ukir emas asli */
+main.v4 .q-cotton.q-sheet{border-radius:0!important;border:34px solid transparent!important;border-image:url(assets/ly/frame-gold.webp) 62 / 34px stretch!important;
+ background:var(--paper) padding-box!important;box-shadow:none!important;filter:drop-shadow(0 12px 14px rgba(60,40,30,.3));padding:30px 18px 26px!important}
+main.v4 .q-cotton.q-sheet::after{display:none!important}
+main.v4 .q-corner-ayat{top:-96px!important}
+main.v4 .q-tickets{grid-template-columns:1fr!important;gap:16px!important;max-width:300px!important}
+main.v4 .q-ticket{padding:22px 14px 18px!important}
+main.v4 .q-ticket .q-tk-d{font-size:10px!important}
+main.v4 .q-ticket .q-tk-t{font-size:19px!important}
 </style>
 <g id="fl"><circle r="3.2" class="lb2"/><g class="lb2"><circle cx="0.00" cy="-4.20" r="2.4"/><circle cx="3.99" cy="-1.30" r="2.4"/><circle cx="2.47" cy="3.40" r="2.4"/><circle cx="-2.47" cy="3.40" r="2.4"/><circle cx="-3.99" cy="-1.30" r="2.4"/></g><circle r="2.1" class="gm"/></g>
 <symbol id="sdSiger" viewBox="0 -6 240 130">
@@ -1730,12 +1750,10 @@ main.v4 .q-paper.q-famcard::before{content:""!important;display:block!important;
   <section id="hero" class="q-hero">
     <p class="k-lab q-eyebrow rv">Undangan Pernikahan</p>
     <div class="q-housewrap">
-    <img class="q-janur l" src="assets/v9/janur.webp" alt="" aria-hidden="true" draggable="false"><img class="q-janur r" src="assets/v9/janur.webp" alt="" aria-hidden="true" draggable="false">
-    <img class="q-house rv q-drop" src="assets/ly/house.webp" width="760" height="532" alt="Rumah joglo pink di tengah taman bunga" draggable="false">
+        <img class="q-house sd-cp rv q-drop" src="assets/ly/centerpiece.webp" width="900" height="499" alt="Rangkaian bunga lily" draggable="false">
     </div>
     <div class="q-namewrap">
       <article class="q-archcard q-name rv q-drop">
-        <svg class="sd-siger sd-card" viewBox="0 -6 240 130" aria-hidden="true"><use href="#sdSiger"/></svg>
         <p class="k-lab">The Wedding of</p>
         <h1 class="k-names"><span data-name="a"></span><i>&amp;</i><span data-name="b"></span></h1>
         <p class="q-aksara" lang="su" title="Dhila jeung Fahmi dalam aksara Sunda">ᮓᮤᮜ ᮏᮩᮀ ᮖᮠ᮪ᮙᮤ</p>
@@ -1761,7 +1779,6 @@ main.v4 .q-paper.q-famcard::before{content:""!important;display:block!important;
         <button type="button" id="plBack" hidden></button><button type="button" id="plFwd" hidden></button>
       </div>
     </div>
-    <div class="sd-div rv" aria-hidden="true"><span class="sd-rule l"></span><span class="sd-knot"><i></i><i></i><i></i></span><span class="sd-rule r"></span></div>
   </section>
 
   <!-- B · AYAT: kartu katun, sudut bunga pastel, setangkai mawar biru rebah -->
@@ -1775,7 +1792,6 @@ main.v4 .q-paper.q-famcard::before{content:""!important;display:block!important;
       </figure>
       <img class="q-stem q-stem-hy rv q-drop" style="--rd:.3s" loading="lazy" src="assets/ly/stem.webp" alt="" aria-hidden="true" draggable="false">
     </div>
-    <div class="sd-div rv" aria-hidden="true"><span class="sd-rule l"></span><span class="sd-knot"><i></i><i></i><i></i></span><span class="sd-rule r"></span></div>
   </section>
 
   <!-- C · MEMPELAI: potret + kartu nama yang diselipkan di bawahnya -->
@@ -1784,7 +1800,6 @@ main.v4 .q-paper.q-famcard::before{content:""!important;display:block!important;
     <p class="k-lab rv">Mempelai</p>
         <div class="q-people" id="people"></div>
     <p class="k-lead q-doa rv">Semoga menjadi keluarga yang sakinah, mawaddah, warahmah.</p>
-    <div class="sd-div rv" aria-hidden="true"><span class="sd-rule l"></span><span class="sd-knot"><i></i><i></i><i></i></span><span class="sd-rule r"></span></div>
   </section>
 
   <!-- D · ACARA: bidang dusty blue, kartu-kartu kertas di atasnya -->
@@ -1806,7 +1821,6 @@ main.v4 .q-paper.q-famcard::before{content:""!important;display:block!important;
     <div class="q-venuewrap">
       <article class="q-post q-venue rv q-drop">
         <div class="q-post-h"><span>Kartu Pos</span><span class="q-post-box" aria-hidden="true"></span></div>
-        <img class="sd-venue-ic" src="assets/house.webp" alt="" aria-hidden="true" loading="lazy" draggable="false">
         <p class="k-lab">Bertempat di</p>
         <p class="q-venue-n" id="evPlace"></p>
         <p class="q-venue-a" id="evAddr"></p>
@@ -1817,7 +1831,6 @@ main.v4 .q-paper.q-famcard::before{content:""!important;display:block!important;
       </article>
       <div class="q-stamp" id="stamp" aria-hidden="true"></div>
     </div>
-    <div class="sd-div rv" aria-hidden="true"><span class="sd-rule l"></span><span class="sd-knot"><i></i><i></i><i></i></span><span class="sd-rule r"></span></div>
   </section>
 
 <!-- G · PENUTUP: kartu lengkung + cap, rangkaian rebah di kakinya, kartu keluarga -->
@@ -1826,7 +1839,7 @@ main.v4 .q-paper.q-famcard::before{content:""!important;display:block!important;
     <div class="q-closewrap">
       <img class="sd-candle l" src="assets/sd/candle.webp" alt="" aria-hidden="true" loading="lazy" draggable="false"><img class="sd-candle r" src="assets/sd/candle.webp" alt="" aria-hidden="true" loading="lazy" draggable="false">
       <article class="q-archcard q-closecard rv q-drop">
-        <img class="sd-jn l" src="assets/v9/janur.webp" alt="" aria-hidden="true" draggable="false" loading="lazy"><img class="sd-jn r" src="assets/v9/janur.webp" alt="" aria-hidden="true" draggable="false" loading="lazy">
+        
         <p class="k-lead">Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>
         <blockquote class="k-hadits"><p>&ldquo;Semoga Allah memberkahi engkau di waktu lapang maupun di waktu sempit, dan semoga Allah (senantiasa) mengumpulkan kalian berdua dalam kebaikan.&rdquo;</p><cite>HR. Abu Dawud</cite></blockquote>
         <p class="k-salam-t">Wassalamu&rsquo;alaikum Warahmatullahi Wabarakatuh</p>
@@ -1884,7 +1897,6 @@ main.v4 .q-paper.q-famcard::before{content:""!important;display:block!important;
       <button type="button" class="k-btn sm q-more" id="wishMore" hidden>Lihat ucapan lainnya</button>
     </div>
     <p class="k-foot"><span data-name="a"></span> &amp; <span data-name="b"></span> · <span data-date-short></span></p>
-    <div class="sd-div rv" aria-hidden="true"><span class="sd-rule l"></span><span class="sd-knot"><i></i><i></i><i></i></span><span class="sd-rule r"></span></div>
   </section>
 
 </main>
