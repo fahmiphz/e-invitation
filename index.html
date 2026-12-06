@@ -1627,6 +1627,36 @@ main.v4 .q-paper.q-famcard::before,main.v4 .q-paper.q-famcard::after{display:non
 main.v4 .q-wish-empty{border:0!important;border-image:none!important;background:none!important;box-shadow:none!important}
 main.v4 .q-duo{margin-top:34px!important}
 main.v4 .q-event .q-cd{gap:8px!important;max-width:300px!important}
+
+/* ===== v6: bahan nyata — kertas bertekstur, bayangan berlapis, foil emas, vellum, kertas sobek ===== */
+main.v4{--paper:url(assets/ly/card-paper.jpg) center/210px;
+ --sh-real:0 1px 1px rgba(60,40,30,.10),0 3px 6px -1px rgba(60,40,30,.12),0 14px 28px -10px rgba(60,40,30,.28);
+ --foil:linear-gradient(135deg,#8a6a2e,#e9d394 22%,#b38b45 40%,#fff1c4 52%,#a47d3a 68%,#e5cb86 85%,#8a6a2e)}
+/* kartu kertas: tekstur + cahaya dari atas + bayangan kontak/ambien */
+main.v4 .q-archcard,main.v4 .q-post.q-venue,main.v4 .q-ticket,main.v4 .q-tag,main.v4 .q-ruled.q-form{
+ background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0) 35%,rgba(120,90,60,.04)),var(--paper)!important}
+main.v4 .q-archcard,main.v4 .q-ticket,main.v4 .q-tag{box-shadow:var(--sh-real)!important}
+/* bingkai foil emas asli (gradien logam), bukan garis datar */
+main.v4 .q-archcard::before{border:0!important;inset:8px!important;padding:1.5px;background:var(--foil);border-radius:inherit;
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+main.v4 .q-archcard::after{border:0!important}
+main.v4 .q-ticket{position:relative}
+main.v4 .q-ticket::after{content:"";position:absolute;inset:6px;border-radius:84px 84px 6px 6px;padding:1.2px;background:var(--foil);pointer-events:none;
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+/* ayat: jendela lengkung kertas tebal ber-foil */
+main.v4 .q-cotton.q-sheet{background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,0) 30%),var(--paper)!important;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:var(--sh-real)!important;position:relative}
+main.v4 .q-cotton.q-sheet::after{content:""!important;display:block!important;position:absolute;inset:9px;border-radius:172px 172px 8px 8px;padding:1.5px;background:var(--foil);pointer-events:none;
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+/* alamat: kertas sobek asli */
+main.v4 .q-post.q-venue{background:url(assets/ly/torn.webp) center/100% 100% no-repeat!important;box-shadow:none!important;filter:drop-shadow(0 2px 2px rgba(60,40,30,.12)) drop-shadow(0 14px 18px rgba(30,40,70,.35));border-radius:0!important;padding:46px 30px 50px!important}
+/* hitung mundur: cakram kertas tebal dengan tepi foil */
+main.v4 .q-event .q-cd>div{background:radial-gradient(circle at 35% 28%,rgba(255,255,255,.8),rgba(255,255,255,0) 55%),var(--paper)!important;
+ box-shadow:inset 0 0 0 2px #c7a45e,inset 0 0 0 3px #fff3cf,0 1px 1px rgba(30,30,50,.2),0 10px 16px -6px rgba(20,30,60,.45)!important}
+/* keluarga: vellum asli — butiran halus, kilap tepi atas, sudut terangkat */
+main.v4 .q-paper.q-famcard{background:linear-gradient(180deg,rgba(255,255,255,.8) 0,rgba(255,255,255,.4) 2px,rgba(255,255,255,.34))!important;-webkit-backdrop-filter:blur(7px) saturate(1.1);backdrop-filter:blur(7px) saturate(1.1);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 0 0 1px rgba(255,255,255,.7),0 1px 2px rgba(120,60,80,.12),0 18px 28px -14px rgba(120,60,80,.35)!important}
+main.v4 .q-paper.q-famcard{position:relative}
+main.v4 .q-paper.q-famcard::before{content:""!important;display:block!important;position:absolute;left:50%;top:-30px;width:60px;height:62px;margin-left:-30px;background:url(assets/v5/seal.webp) center/contain no-repeat;filter:drop-shadow(0 4px 4px rgba(90,30,50,.35));z-index:2}
 </style>
 <g id="fl"><circle r="3.2" class="lb2"/><g class="lb2"><circle cx="0.00" cy="-4.20" r="2.4"/><circle cx="3.99" cy="-1.30" r="2.4"/><circle cx="2.47" cy="3.40" r="2.4"/><circle cx="-2.47" cy="3.40" r="2.4"/><circle cx="-3.99" cy="-1.30" r="2.4"/></g><circle r="2.1" class="gm"/></g>
 <symbol id="sdSiger" viewBox="0 -6 240 130">
@@ -1882,7 +1912,7 @@ const CONFIG = {
             address:'Kp. Sirap RT 24 RW 06, Desa Sirap, Kec. Tanjungsiang, Kab. Subang',
             maps:'https://www.google.com/maps/search/?api=1&query=Desa+Sirap+Tanjungsiang+Subang' },  // ganti dengan link sharelok kalau ada
   keluarga: [             // "Kami yang berbahagia" (sesuai undangan fisik)
-    { ayah:'Bpk. Abdul Rohman', ayahKet:'Ketua PGRI Tanjungsiang – Ketua YPLP PGRI Kab. Subang',
+    { ayah:'Bpk. Abdul Rohman, S.Pd.', ayahKet:'Ketua PGRI Tanjungsiang – Ketua YPLP PGRI Kab. Subang',
       ibu:'Ibu Lilis Suryani, S.Pd.', ibuKet:'Guru SDN Neglasari' },
     { ayah:'Bpk. Aom Sulaeman', ayahKet:'',
       ibu:'Ibu Oom Andriani, S.Pd.', ibuKet:'Kepala Sekolah SDN Lebakgede – Sumedang' }
