@@ -1594,6 +1594,39 @@ main.v3.v4{--k-gold-d:#6F5623;--k-gold:#9A7B3F}
 main.v4 section.q-sec.q-event>p.k-lab:first-of-type{color:#FFF4D6!important;text-shadow:0 1px 8px rgba(30,40,70,.6)}
 main.v4 .q-corner-ayat{width:50%!important;right:-8%!important;top:-112px!important}
 main.v4 .q-ayat{padding-top:120px!important}
+
+/* ===== v5: ragam bentuk kartu (tidak semua kotak kertas) ===== */
+/* salam: surat terbuka tanpa kotak */
+main.v4 .q-paper.q-letter{background:none!important;border:0!important;border-image:none!important;box-shadow:none!important;padding:8px 18px 0!important}
+main.v4 .q-paper.q-letter::before,main.v4 .q-paper.q-letter::after{display:none!important}
+main.v4 .q-letter>*:first-child::after{content:"";display:block;width:90px;height:1px;margin:14px auto 4px;background:linear-gradient(90deg,transparent,#B8955A,transparent)}
+/* ayat: jendela lengkung kaca */
+main.v4 .q-cotton.q-sheet{border:0!important;border-image:none!important;border-radius:180px 180px 14px 14px!important;background:rgba(255,253,249,.72)!important;
+ -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);box-shadow:inset 0 0 0 1px rgba(184,149,90,.8),inset 0 0 0 7px rgba(255,255,255,.5),inset 0 0 0 8px rgba(184,149,90,.4),0 18px 34px -18px rgba(110,70,80,.35)!important;padding:64px 26px 34px!important}
+/* nama mempelai: tanpa kartu, cukup tipografi + garis emas */
+main.v4 .q-card.q-ptag{background:none!important;box-shadow:none!important;border:0!important;padding:6px 0 0!important}
+main.v4 .q-card.q-ptag::after{content:"";display:block;width:120px;height:9px;margin:10px auto 0;background:linear-gradient(#B8955A,#B8955A) center/100% 1px no-repeat}
+/* hitung mundur: lingkaran kaca di atas satin */
+main.v4 .q-event .q-cd{background:none!important;box-shadow:none!important;gap:10px;max-width:320px!important;padding:0!important}
+main.v4 .q-event .q-cd>div{aspect-ratio:1;justify-content:center;border:0!important;border-radius:50%;background:rgba(255,253,248,.82);box-shadow:inset 0 0 0 1px rgba(184,149,90,.8),0 8px 16px -8px rgba(30,40,70,.4)}
+main.v4 .q-event .q-cd b{font-size:26px}
+/* tiket akad & resepsi: dua lengkung berdampingan */
+main.v4 .q-tickets{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:350px!important}
+main.v4 .q-ticket{width:auto!important;margin:0!important;border-radius:90px 90px 10px 10px!important;padding:40px 10px 20px!important;background:#FFFDF8!important;box-shadow:inset 0 0 0 1px rgba(184,149,90,.8),0 12px 22px -12px rgba(30,40,70,.45)!important}
+main.v4 .q-ticket.t2{margin-top:0!important}
+main.v4 .q-ticket .q-tk-h{font-size:30px!important;line-height:1.1}
+main.v4 .q-ticket .q-tk-d{font-size:9.5px!important;letter-spacing:.14em;line-height:1.6;padding:0 4px}
+main.v4 .q-ticket .q-tk-t{font-size:17px!important}
+/* alamat: kartu lembut membulat tanpa garis dobel */
+main.v4 .q-post.q-venue{border-radius:22px!important;box-shadow:0 16px 30px -14px rgba(30,40,70,.45)!important;background:#FFFDF8!important}
+/* keluarga: lembar vellum di atas satin */
+main.v4 .q-paper.q-famcard{border:0!important;border-image:none!important;border-radius:24px!important;background:rgba(255,255,255,.5)!important;
+ -webkit-backdrop-filter:blur(8px) saturate(1.1);backdrop-filter:blur(8px) saturate(1.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.9),0 16px 30px -16px rgba(120,60,80,.35)!important}
+main.v4 .q-paper.q-famcard::before,main.v4 .q-paper.q-famcard::after{display:none!important}
+/* ucapan kosong: tanpa bingkai */
+main.v4 .q-wish-empty{border:0!important;border-image:none!important;background:none!important;box-shadow:none!important}
+main.v4 .q-duo{margin-top:34px!important}
+main.v4 .q-event .q-cd{gap:8px!important;max-width:300px!important}
 </style>
 <g id="fl"><circle r="3.2" class="lb2"/><g class="lb2"><circle cx="0.00" cy="-4.20" r="2.4"/><circle cx="3.99" cy="-1.30" r="2.4"/><circle cx="2.47" cy="3.40" r="2.4"/><circle cx="-2.47" cy="3.40" r="2.4"/><circle cx="-3.99" cy="-1.30" r="2.4"/></g><circle r="2.1" class="gm"/></g>
 <symbol id="sdSiger" viewBox="0 -6 240 130">
