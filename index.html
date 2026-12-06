@@ -1571,6 +1571,29 @@ main.v4 .q-event>.k-lab{color:#F4E4BC!important;text-shadow:0 1px 6px rgba(40,50
 main.v4 .q-venuewrap{position:relative}
 main.v4 .q-corner-venue{width:60%!important;left:-10%!important;top:auto!important;bottom:22px!important;z-index:4!important}
 main.v4 .q-event .sd-div{margin-top:70px}
+
+/* ===== v4: latar berbeda per section + lily + kontras teks ===== */
+main.v4 #hero{background:linear-gradient(180deg,rgba(252,249,243,.25),rgba(252,249,243,0)),url(assets/ly/paper.jpg) center top/100% auto repeat-y!important}
+main.v4 .q-ayat{background:url(assets/ly/marble-blush.jpg) center top/100% auto repeat-y!important}
+main.v4 .q-couple{background:linear-gradient(180deg,rgba(250,246,238,.62),rgba(250,246,238,.45)),url(assets/sd/mm-ivory.jpg) center top/100% auto repeat-y!important}
+main.v4 .q-event{background:url(assets/ly/satin-blue.jpg) center top/100% auto repeat-y!important}
+main.v4 .q-close{background:url(assets/ly/satin-blush.jpg) center top/100% auto repeat-y!important}
+main.v4 .q-rsvp{background:url(assets/sd/bilik-wash.jpg) center top/100% auto repeat-y!important}
+main.v4>section+section::before{background:linear-gradient(#b8955a,#b8955a) 0 0/100% 1px no-repeat,linear-gradient(#b8955a,#b8955a) 0 100%/100% 1px no-repeat,linear-gradient(90deg,#f3e6cf,#e9d6b0,#f3e6cf)!important;height:6px!important;top:-3px!important}
+/* kontras: label kecil emas gelap (>=4.5:1 di gading), teks isi lebih pekat */
+main.v4{--k-txt:#4A4A5A}
+main.v4 .k-lab,main.v4 .q-name-date,main.v4 .q-src,main.v4 .q-sign,main.v4 .q-wall-h,main.v4 .q-foot{color:#7A5C24!important}
+main.v4 .k-lead,main.v4 .q-ayat-t,main.v4 .q-par-role,main.v4 .q-addr,main.v4 .q-wish-empty span{color:#4A4A5A!important}
+main.v4 .q-sec>.k-lab:first-of-type,main.v4 .q-couple>.k-lab{color:#8A6528!important}
+main.v4 .q-event>.k-lab{color:#FFF4D6!important;text-shadow:0 1px 8px rgba(30,40,70,.55)}
+main.v4 .q-event>.k-h2{color:#FFFFFF!important;text-shadow:0 1px 10px rgba(30,40,70,.45)}
+main.v4 .q-close .q-closecard .k-lead,main.v4 .q-close .q-closecard em{color:#4A4A5A!important}
+main.v4 input::placeholder,main.v4 textarea::placeholder{color:#7C7C8A!important}
+main.v4 .q-aksara{color:#7A5C24!important}
+main.v3.v4{--k-gold-d:#6F5623;--k-gold:#9A7B3F}
+main.v4 section.q-sec.q-event>p.k-lab:first-of-type{color:#FFF4D6!important;text-shadow:0 1px 8px rgba(30,40,70,.6)}
+main.v4 .q-corner-ayat{width:50%!important;right:-8%!important;top:-112px!important}
+main.v4 .q-ayat{padding-top:120px!important}
 </style>
 <g id="fl"><circle r="3.2" class="lb2"/><g class="lb2"><circle cx="0.00" cy="-4.20" r="2.4"/><circle cx="3.99" cy="-1.30" r="2.4"/><circle cx="2.47" cy="3.40" r="2.4"/><circle cx="-2.47" cy="3.40" r="2.4"/><circle cx="-3.99" cy="-1.30" r="2.4"/></g><circle r="2.1" class="gm"/></g>
 <symbol id="sdSiger" viewBox="0 -6 240 130">
@@ -1645,7 +1668,7 @@ main.v4 .q-event .sd-div{margin-top:70px}
     <p class="k-lab q-eyebrow rv">Undangan Pernikahan</p>
     <div class="q-housewrap">
     <img class="q-janur l" src="assets/v9/janur.webp" alt="" aria-hidden="true" draggable="false"><img class="q-janur r" src="assets/v9/janur.webp" alt="" aria-hidden="true" draggable="false">
-    <img class="q-house rv q-drop" src="assets/v6/house.webp" width="760" height="532" alt="Rumah joglo pink di tengah taman bunga" draggable="false">
+    <img class="q-house rv q-drop" src="assets/ly/house.webp" width="760" height="532" alt="Rumah joglo pink di tengah taman bunga" draggable="false">
     </div>
     <div class="q-namewrap">
       <article class="q-archcard q-name rv q-drop">
@@ -1681,13 +1704,13 @@ main.v4 .q-event .sd-div{margin-top:70px}
   <!-- B · AYAT: kartu katun, sudut bunga pastel, setangkai mawar biru rebah -->
   <section class="q-sec q-ayat">
     <div class="q-sheetwrap">
-      <img class="q-corner q-corner-ayat rv q-drop" loading="lazy" src="assets/sd/fl-corner.webp" alt="" aria-hidden="true" draggable="false">
+      <img class="q-corner q-corner-ayat rv q-drop" loading="lazy" src="assets/ly/corner.webp" alt="" aria-hidden="true" draggable="false">
       <figure class="q-cotton q-sheet rv q-drop">
         <p class="k-ar" lang="ar">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ۚ إِنَّ فِي ذَٰلِكَ لَآيَاتٍ لِّقَوْمٍ يَتَفَكَّرُونَ</p>
         <blockquote>Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang. Sungguh, pada yang demikian itu benar-benar terdapat tanda-tanda bagi kaum yang berpikir.</blockquote>
         <figcaption>QS. Ar-Rum : 21</figcaption>
       </figure>
-      <img class="q-stem q-stem-hy rv q-drop" style="--rd:.3s" loading="lazy" src="assets/v6/stem-blue.webp" alt="" aria-hidden="true" draggable="false">
+      <img class="q-stem q-stem-hy rv q-drop" style="--rd:.3s" loading="lazy" src="assets/ly/stem.webp" alt="" aria-hidden="true" draggable="false">
     </div>
     <div class="sd-div rv" aria-hidden="true"><span class="sd-rule l"></span><span class="sd-knot"><i></i><i></i><i></i></span><span class="sd-rule r"></span></div>
   </section>
@@ -2110,9 +2133,9 @@ const people = $('#people');
   const art = document.createElement('article'); art.className = `q-person ${i ? 'q-g' : 'q-b'}`;
   const ph = p === CONFIG.wanita ? 'bride' : 'groom', cr = i ? 'groom' : 'bride';
   art.innerHTML = `<div class="q-frame rv q-drop" role="button" tabindex="0" aria-label="Sawer untuk ${p.nick}">
-      <img class="q-cres q-cres-b" src="assets/v9/g-${cr}-back.webp" alt="" aria-hidden="true" loading="lazy" draggable="false">
+      <img class="q-cres q-cres-b" src="assets/ly/g-${cr}-back.webp" alt="" aria-hidden="true" loading="lazy" draggable="false">
       <img class="q-ph" src="assets/${ph}.webp" alt="Potret ${p.nick}" decoding="async" loading="lazy" draggable="false">
-      <img class="q-cres q-cres-f" src="assets/v9/g-${cr}-front.webp" alt="" aria-hidden="true" loading="lazy" draggable="false">
+      <img class="q-cres q-cres-f" src="assets/ly/g-${cr}-front.webp" alt="" aria-hidden="true" loading="lazy" draggable="false">
     </div>
     <div class="q-card q-ptag rv q-drop" style="--rd:.2s"><p class="k-lab">${p === CONFIG.wanita ? 'The Bride' : 'The Groom'}</p>
     <h3 class="k-nick"></h3><p class="k-full"></p></div>`;
