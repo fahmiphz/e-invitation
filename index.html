@@ -1439,6 +1439,16 @@ main.v4 .q-event .sd-knot i{background:linear-gradient(135deg,#f6e9c8,#d3b77c);b
 .lcas.l{left:-4px}.lcas.r{right:-4px;transform:scaleX(-1)}
 @keyframes lcasIn{from{opacity:0;translate:0 14px}to{opacity:1;translate:0 0}}
 @media (prefers-reduced-motion:reduce){.lcas{animation:none}}
+/* ===== cover estetik: gading, bingkai bunga saja ===== */
+.pn{--pnbg:url(assets/r/cover-ivory.jpg)}
+.pn.l::after{content:"";position:absolute;top:0;bottom:0;right:0;width:1px;z-index:3;pointer-events:none;background:linear-gradient(180deg,transparent 4%,rgba(184,149,90,.55) 14%,rgba(184,149,90,.55) 47%,transparent 50%,transparent 80%,rgba(184,149,90,.55) 83%,rgba(184,149,90,.55) 94%,transparent 98%)}
+.s1-line{opacity:.8}
+.s1 .c-guest{font:400 10px/1.4 var(--f-body);letter-spacing:.34em;text-transform:uppercase;color:#8a8f9e}
+.s1 .c-guest strong{display:block;margin-top:10px;font:italic 500 25px/1.2 var(--f-ital);letter-spacing:0;text-transform:none;color:#2B3452}
+.s1-hint{color:#a08a6a}
+.lcas{animation:lcasIn 1.8s cubic-bezier(.2,.7,.2,1) both,lcasSway 9s ease-in-out 1.8s infinite alternate}
+.lcas{transform-origin:50% 50%}
+@keyframes lcasSway{from{scale:1 1}to{scale:1.015 1.008}}
 </style>
 </head>
 <body class="locked">
@@ -1481,7 +1491,7 @@ main.v4 .q-event .sd-knot i{background:linear-gradient(135deg,#f6e9c8,#d3b77c);b
     <div class="pn r" id="pnR"></div>
     <div id="flies1" aria-hidden="true"></div>
     <div class="s1">
-      <button class="logo-hit" id="openBtn" type="button" aria-label="Buka undangan Dhila dan Fahmi"><img src="assets/logo-df.webp" alt="Monogram D F" draggable="false"></button>
+      <button class="logo-hit" id="openBtn" type="button" aria-label="Buka undangan Dhila dan Fahmi"><img src="assets/r/logo-df-navy.webp" alt="Monogram D F" draggable="false"></button>
       <div class="s1-line"></div>
       <p class="c-guest">Kepada Yth.<strong id="guestName">Bapak/Ibu/Saudara/i</strong></p>
       <p class="s1-hint">Ketuk untuk membuka</p>
@@ -2243,7 +2253,7 @@ function panelSVG(pw, H, seed, mirror) {
   const fr = `<path d="${frame(0)}" fill="none" stroke="#B8955A" stroke-opacity=".95" stroke-width="1.4"/><path d="${frame(5)}" fill="none" stroke="#C9739A" stroke-opacity=".75" stroke-width=".8"/>`;
   let notch = '';
   for (let k = 0; k <= n; k++) { const y = y0 + k * L - (k === 0 ? rr * .2 : k === n ? -rr * .2 : 0), x = xs; notch += `<g transform="translate(${f1(x)} ${f1(y)})"><path d="M0 -6L4.2 0L0 6L-4.2 0Z" fill="#B8955A"/><circle r="1.4" fill="#FBF3EE"/></g>`; }
-  const body = g + fr + notch;
+  const body = g;
   return `<svg viewBox="0 0 ${pw} ${H}" preserveAspectRatio="none" aria-hidden="true">${mirror ? `<g transform="translate(${pw} 0) scale(-1 1)">${body}</g>` : body}</svg>`;
 }
 
