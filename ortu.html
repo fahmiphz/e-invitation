@@ -1496,6 +1496,7 @@ main.v4 .q-event .sd-knot i{background:linear-gradient(135deg,#f6e9c8,#d3b77c);b
     <p class="c-date" data-date-short></p>
   </div>
   <div class="s2-cta">
+    <p class="s2-guest">Kepada Yth.<strong id="guestName2">Bapak/Ibu/Saudara/i</strong></p>
     <button class="btn-open pink" id="enterBtn" type="button">Masuk ke Undangan</button>
     <p class="hint">atau ketuk pintu rumahnya</p>
   </div>
@@ -1685,7 +1686,6 @@ main.v4 #hero .q-name{position:relative;z-index:2}
 main.v4 #hero .q-house{width:112%!important;max-width:none;margin-left:-6%!important;margin-bottom:-30px!important}
 main.v4 #hero .q-janur{display:none!important}
 /* salinan orang tua: acara kedua lebih kecil */
-#scene{display:none!important}
 main.v4 .q-tickets{grid-template-columns:1fr!important;max-width:260px!important}
 main.v4 .q-ev2{position:relative;z-index:2;max-width:300px;margin:34px auto 0;padding:20px 22px 18px;text-align:center;border-radius:18px;background:rgba(255,253,248,.88);box-shadow:inset 0 0 0 1px rgba(184,149,90,.7),0 12px 24px -14px rgba(20,30,60,.45)}
 main.v4 .q-ev2-l{font:400 9.5px/1.4 var(--f-body);letter-spacing:.3em;text-transform:uppercase;color:#6F5623;margin:0 0 6px}
@@ -1694,6 +1694,9 @@ main.v4 .q-ev2-t{font:400 12px/1.6 var(--f-body);color:#4A4A5A;margin:4px 0 8px}
 main.v4 .q-ev2-p{font:400 12px/1.6 var(--f-body);color:#4A4A5A;margin:0 0 10px}
 main.v4 .q-ev2-m{display:inline-block;font:500 10px/1 var(--f-body);letter-spacing:.2em;text-transform:uppercase;color:#2B3452;padding:9px 16px;border-radius:99px;border:1px solid rgba(43,52,82,.35);text-decoration:none}
 #evAddr:empty{display:none}
+.no-cover .pn,.no-cover .s1{display:none!important}
+.s2-guest{margin:0 auto 12px;padding:8px 18px;max-width:280px;border-radius:14px;background:rgba(255,252,248,.78);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);font:400 9.5px/1.4 var(--f-body);letter-spacing:.3em;text-transform:uppercase;color:#6F5623;text-align:center}
+.s2-guest strong{display:block;margin-top:4px;font:italic 500 19px/1.3 var(--f-ital);letter-spacing:0;text-transform:none;color:#2B3452}
 </style>
 <g id="fl"><circle r="3.2" class="lb2"/><g class="lb2"><circle cx="0.00" cy="-4.20" r="2.4"/><circle cx="3.99" cy="-1.30" r="2.4"/><circle cx="2.47" cy="3.40" r="2.4"/><circle cx="-2.47" cy="3.40" r="2.4"/><circle cx="-3.99" cy="-1.30" r="2.4"/></g><circle r="2.1" class="gm"/></g>
 <symbol id="sdSiger" viewBox="0 -6 240 130">
@@ -2268,7 +2271,7 @@ $$('[data-svg]').forEach(el => { el.innerHTML = ORN[el.dataset.svg](); });
   let raw = new URLSearchParams(location.search).get('to') || '';
   if (!raw) { try { raw = decodeURIComponent((location.hash || '').slice(1)); } catch (e) { raw = ''; } }
   raw = raw.replace(/[-_+]+/g, ' ').trim().slice(0, 60);
-  if (raw) { $('#guestName').textContent = raw; $('#fName').value = raw; }
+  if (raw) { $('#guestName').textContent = raw; $('#guestName2').textContent = raw; $('#fName').value = raw; }
 })();
 
 /* =========================================================
@@ -2544,16 +2547,21 @@ function startFlies() { if (flies2) return; flies2 = true; flies($('#flies'), 8,
 
 /* tahap 1: panel pintu terbuka -> taman bunga mekar, kupu-kupu terbang */
 function openPanels() {
-  if (stage !== 0) return; stage = 2;
-  document.body.classList.remove('locked');
-  $('main.v4').classList.add('live'); scrollTo(0, 0);
-  const done = () => { $('#hero').classList.add('go'); observe(); };
-  if (reduce) { cover.classList.add('gone'); done(); return; }
-  cover.classList.add('leave');
-  setTimeout(() => { cover.classList.add('opened1'); done(); cover.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 900, fill: 'forwards' }); }, 480);
-  setTimeout(() => cover.classList.add('gone'), 1450);
+  if (stage !== 0) return; stage = 1;
+  if (!reduce) { cover.classList.add('leave'); setTimeout(openPanels2, 480); } else openPanels2();
 }
-function openPanels2() {}
+function openPanels2() {
+  cover.classList.add('opened1');
+  document.body.classList.remove('locked');
+  const { gx, gy } = geo;
+  ['floraB', 'floraF'].forEach(id => $('#' + id).classList.add('on'));
+  if (reduce) { cover.classList.add('panels-gone'); enterReady = true; return; }
+  sceneEl.style.transformOrigin = `${gx}px ${gy}px`;
+  sceneEl.animate([{ transform: 'scale(1.14)' }, { transform: 'scale(1)' }], { duration: 3400, delay: 150, easing: 'cubic-bezier(.2,.7,.2,1)' });
+  startFlies();
+  setTimeout(() => { cover.classList.add('panels-gone'); stopFlies1(); }, 2300);
+  setTimeout(() => { enterReady = true; }, 2800);
+}
 
 /* tahap 2: pintu rumah terbuka -> kamera masuk -> cahaya -> undangan */
 function enterHouse() {
@@ -2593,8 +2601,16 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) bgm.p
 $('#openBtn').addEventListener('click', () => { playMusic(); setTimeout(() => mBtn.classList.add('show'), 1200); });
 $('#openBtn').addEventListener('click', openPanels);
 $('.s1-seal').addEventListener('click', () => $('#openBtn').click());
-$('#enterBtn').addEventListener('click', enterHouse);
-$('#doorHit').addEventListener('click', enterHouse);
+const enterOrtu = () => { if (stage === 1 && enterReady && wantMusic && bgm.paused) { playMusic(); setTimeout(() => mBtn.classList.add('show'), 1200); } enterHouse(); };
+$('#enterBtn').addEventListener('click', enterOrtu);
+$('#doorHit').addEventListener('click', enterOrtu);
+/* salinan ortu: lewati sampul pintu, langsung tampil halaman rumah */
+(() => {
+  stage = 1; cover.classList.add('opened1', 'panels-gone', 'no-cover'); document.body.classList.remove('locked');
+  ['floraB', 'floraF'].forEach(id => $('#' + id).classList.add('on'));
+  if (!reduce) startFlies();
+  setTimeout(() => { enterReady = true; }, 600);
+})();
 
 /* hitung mundur */
 (() => {
