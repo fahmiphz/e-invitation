@@ -1684,6 +1684,23 @@ main.v4 .q-house{margin-bottom:-46px!important;position:relative;z-index:1}
 main.v4 #hero .q-name{position:relative;z-index:2}
 main.v4 #hero .q-house{width:112%!important;max-width:none;margin-left:-6%!important;margin-bottom:-30px!important}
 main.v4 #hero .q-janur{display:none!important}
+
+/* ===== halaman 2: komponen muncul satu per satu ===== */
+@keyframes s2Fade{from{opacity:0}to{opacity:1}}
+@keyframes s2Rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes s2Up{from{opacity:0;translate:0 14px;filter:blur(4px)}to{opacity:1;translate:0 0;filter:blur(0)}}
+#cover.opened1 #land{animation:s2Fade 1s ease-out .05s both}
+#cover.opened1 #sun{animation:s2Fade 1.2s ease-out .25s both}
+#cover.opened1 #house{animation:s2Rise 1s cubic-bezier(.2,.7,.2,1) .55s both}
+#cover.opened1 #floraB{animation:s2Fade .9s ease-out .95s both}
+#cover.opened1 #floraF{animation:s2Fade .9s ease-out 1.25s both}
+#cover.opened1 #flies{animation:s2Fade 1s ease-out 1.6s both}
+#cover.opened1 .s2-top .c-welcome{animation:s2Up .8s cubic-bezier(.2,.7,.2,1) 1.55s both}
+#cover.opened1 .s2-top .c-names{animation:s2Up .9s cubic-bezier(.2,.7,.2,1) 1.8s both}
+#cover.opened1 .s2-top .c-date{animation:s2Up .8s cubic-bezier(.2,.7,.2,1) 2.1s both}
+#cover.opened1 .s2-cta .btn-open{animation:s2Up .8s cubic-bezier(.2,.7,.2,1) 2.45s both}
+#cover.opened1 .s2-cta .hint{animation:s2Up .8s cubic-bezier(.2,.7,.2,1) 2.7s both}
+@media (prefers-reduced-motion:reduce){#cover.opened1 #land,#cover.opened1 #sun,#cover.opened1 #house,#cover.opened1 #floraB,#cover.opened1 #floraF,#cover.opened1 #flies,#cover.opened1 .s2-top *,#cover.opened1 .s2-cta *{animation:none!important}}
 </style>
 <g id="fl"><circle r="3.2" class="lb2"/><g class="lb2"><circle cx="0.00" cy="-4.20" r="2.4"/><circle cx="3.99" cy="-1.30" r="2.4"/><circle cx="2.47" cy="3.40" r="2.4"/><circle cx="-2.47" cy="3.40" r="2.4"/><circle cx="-3.99" cy="-1.30" r="2.4"/></g><circle r="2.1" class="gm"/></g>
 <symbol id="sdSiger" viewBox="0 -6 240 130">
