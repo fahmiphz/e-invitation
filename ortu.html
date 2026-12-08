@@ -1496,7 +1496,6 @@ main.v4 .q-event .sd-knot i{background:linear-gradient(135deg,#f6e9c8,#d3b77c);b
     <p class="c-date" data-date-short></p>
   </div>
   <div class="s2-cta">
-    <p class="s2-guest">Kepada Yth.<strong id="guestName2">Bapak/Ibu/Saudara/i</strong></p>
     <button class="btn-open pink" id="enterBtn" type="button">Masuk ke Undangan</button>
     <p class="hint">atau ketuk pintu rumahnya</p>
   </div>
@@ -2271,7 +2270,7 @@ $$('[data-svg]').forEach(el => { el.innerHTML = ORN[el.dataset.svg](); });
   let raw = new URLSearchParams(location.search).get('to') || '';
   if (!raw) { try { raw = decodeURIComponent((location.hash || '').slice(1)); } catch (e) { raw = ''; } }
   raw = raw.replace(/[-_+]+/g, ' ').trim().slice(0, 60);
-  if (raw) { $('#guestName').textContent = raw; $('#guestName2').textContent = raw; $('#fName').value = raw; }
+  if (raw) { $('#guestName').textContent = raw; $('#fName').value = raw; }
 })();
 
 /* =========================================================
