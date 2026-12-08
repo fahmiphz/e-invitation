@@ -1938,7 +1938,7 @@ const CONFIG = {
       ibu:'Ibu Oom Andriani, S.Pd.', ibuKet:'Kepala Sekolah SDN Lebakgede – Sumedang' }
   ],
   wa: '',                 // nomor WA penerima RSVP, format 62812xxxxxxx
-  ucapanApi: '',          // URL Web App Google Apps Script untuk ucapan bersama (kosong = tersimpan di perangkat tamu saja)
+  ucapanDb: { url:'https://jxeamarqyxlwqsmavinq.supabase.co', key:'sb_publishable_jtD-G3AAHebItKhlAWOeWw_NBAexUA9', tag:'utama' },  // Supabase: ucapan bersama
   story: [               // ganti dengan cerita kalian
     { t:'Awal Bertemu', d:'Tahun ...', x:'Tuliskan di sini bagaimana kalian pertama kali bertemu.' },
     { t:'Menjalin Komitmen', d:'Tahun ...', x:'Ceritakan momen ketika kalian memutuskan untuk melangkah bersama.' },
@@ -2668,7 +2668,8 @@ let lastMsg = '';
   const vis = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('inview', e.isIntersecting)), { rootMargin: '120px 0px' });
   secs.forEach(s => { near.observe(s); vis.observe(s); });
 })();
-/* ucapan tamu: API (CONFIG.ucapanApi, mis. Google Apps Script) bila diisi; tanpa itu disimpan di perangkat ini */
+/* ucapan tamu: disimpan bersama di Supabase (tabel ucapan); cadangan di perangkat bila offline */
+const DB = CONFIG.ucapanDb, dbH = DB ? { apikey: DB.key, Authorization: 'Bearer ' + DB.key } : {};
 const WKEY = 'ucapan-dhila-fahmi', wishBox = $('#wishes'), wishStat = $('#wishStat');
 let wishes = [], shown = 6;
 const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
@@ -2683,13 +2684,13 @@ function renderWishes() {
 }
 $('#wishMore').onclick = () => { shown += 6; renderWishes(); };
 async function loadWishes() {
-  const api = CONFIG.ucapanApi;
   wishes = local.get(); renderWishes();
-  if (!api) return;
+  if (!DB) return;
   wishStat.textContent = 'Memuat ucapan…';
   try {
-    const r = await fetch(api + (api.includes('?') ? '&' : '?') + 'action=list', { cache:'no-store' });
-    const data = await r.json(), rows = (Array.isArray(data) ? data : data.items || []).map(w => ({ name:w.name, att:w.att, msg:w.msg, t:+new Date(w.t) || Date.now() }));
+    const r = await fetch(`${DB.url}/rest/v1/ucapan?select=nama,hadir,pesan,created_at&order=created_at.desc&limit=500`, { headers: dbH, cache:'no-store' });
+    if (!r.ok) throw 0;
+    const rows = (await r.json()).map(w => ({ name:w.nama, att:w.hadir, msg:w.pesan, t:+new Date(w.created_at) }));
     const pending = local.get().filter(m => m.local && !rows.some(d => d.msg === m.msg && d.name === m.name));
     wishes = [...rows, ...pending]; wishStat.textContent = '';
   } catch (e) { wishStat.textContent = 'Ucapan belum bisa dimuat. Coba muat ulang halaman.'; }
@@ -2705,10 +2706,10 @@ $('#rsvpForm').addEventListener('submit', async e => {
   const w = { name: name.slice(0, 40), att, n: att === 'Hadir' ? count : 0, msg: note.slice(0, 400), t: Date.now() };
   const btn = $('#sendBtn'); btn.disabled = true; btn.textContent = 'Mengirim…';
   let sent = false;
-  if (CONFIG.ucapanApi) { try { await fetch(CONFIG.ucapanApi, { method:'POST', headers:{ 'Content-Type':'text/plain;charset=utf-8' }, body: JSON.stringify(w) }); sent = true; } catch (err) {} }
+  if (DB) { try { const r = await fetch(`${DB.url}/rest/v1/ucapan`, { method:'POST', headers:{ ...dbH, 'Content-Type':'application/json', Prefer:'return=minimal' }, body: JSON.stringify({ undangan: DB.tag, nama: w.name, hadir: att === 'Hadir' ? 'Hadir' : 'Berhalangan', jumlah: w.n, pesan: w.msg }) }); sent = r.ok; } catch (err) {} }
   local.put({ ...w, local: !sent }); wishes.unshift(w); renderWishes();
   btn.disabled = false; btn.textContent = 'Kirim Ucapan'; $('#fMsg').value = '';
-  toast(sent || !CONFIG.ucapanApi ? 'Terima kasih, ucapanmu sudah terkirim' : 'Ucapan tersimpan, tapi gagal dikirim ke server');
+  toast(sent || !DB ? 'Terima kasih, ucapanmu sudah terkirim' : 'Ucapan tersimpan, tapi gagal dikirim ke server');
   lastMsg = `Assalamu'alaikum, saya ${name} ingin mengonfirmasi kehadiran pada pernikahan ${A.nick} & ${B.nick} (${dnum} ${mon} ${yr}).\nKehadiran: ${att}` + (att === 'Hadir' ? `\nJumlah tamu: ${count}` : '') + `\nUcapan: ${note}`;
   $('#resMsg').textContent = lastMsg;
   if (CONFIG.wa) { const wa = $('#waBtn'); wa.href = `https://wa.me/${CONFIG.wa}?text=${encodeURIComponent(lastMsg)}`; wa.hidden = false; $('#result').hidden = false; }
