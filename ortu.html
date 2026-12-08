@@ -1693,6 +1693,7 @@ main.v4 .q-ev2-d{font:italic 500 19px/1.3 var(--f-ital);color:#2B3452;margin:0}
 main.v4 .q-ev2-t{font:400 12px/1.6 var(--f-body);color:#4A4A5A;margin:4px 0 8px}
 main.v4 .q-ev2-p{font:400 12px/1.6 var(--f-body);color:#4A4A5A;margin:0 0 10px}
 main.v4 .q-ev2-m{display:inline-block;font:500 10px/1 var(--f-body);letter-spacing:.2em;text-transform:uppercase;color:#2B3452;padding:9px 16px;border-radius:99px;border:1px solid rgba(43,52,82,.35);text-decoration:none}
+#evAddr:empty{display:none}
 </style>
 <g id="fl"><circle r="3.2" class="lb2"/><g class="lb2"><circle cx="0.00" cy="-4.20" r="2.4"/><circle cx="3.99" cy="-1.30" r="2.4"/><circle cx="2.47" cy="3.40" r="2.4"/><circle cx="-2.47" cy="3.40" r="2.4"/><circle cx="-3.99" cy="-1.30" r="2.4"/></g><circle r="2.1" class="gm"/></g>
 <symbol id="sdSiger" viewBox="0 -6 240 130">
@@ -1941,13 +1942,13 @@ const CONFIG = {
             father:'Bpk. Abdul Rohman, S.Pd.', mother:'Ibu Lilis Suryani, S.Pd.', photo:'assets/bride.webp' },
   pria:   { nick:'Fahmi', full:'Mochamad Fahmi Pahrezi, S.Pd.', child:'Putra pertama dari',
             father:'Bpk. Aom Sulaeman', mother:'Ibu Oom Andriani, S.Pd.', photo:'assets/groom.webp' },
-  event:  { start:'2026-12-19T09:00:00+07:00', end:'2026-12-19T13:00:00+07:00',   // JAM MENYUSUL
-            timeLabel:'09.00 WIB – Selesai', place:'Kediaman Mempelai Pria',
-            akad:'09.00 WIB – Selesai', resepsi:'',
-            address:'(alamat menyusul)',
-            maps:'https://www.google.com/maps' },  // ganti dengan link sharelok rumah
+  event:  { start:'2026-12-19T08:00:00+07:00', end:'2026-12-19T12:00:00+07:00',
+            timeLabel:'08.00 WIB – Selesai', place:'Kediaman Mempelai Pria',
+            akad:'08.00 WIB – Selesai', resepsi:'',
+            address:'',
+            maps:'https://maps.app.goo.gl/hC91C2ViJLcD4wiH8' },
   keluarga: [             // "Kami yang berbahagia" (sesuai undangan fisik)
-    { ayah:'Bpk. Aom Sulaeman', ayahKet:'',
+    { ayah:'Bpk. Aom Sulaeman', ayahKet:'Guru SMP & SMK Islam Sunan Ampel',
       ibu:'Ibu Oom Andriani, S.Pd.', ibuKet:'Kepala Sekolah SDN Lebakgede – Sumedang' },
     { ayah:'Bpk. Abdul Rohman, S.Pd.', ayahKet:'Ketua PGRI Tanjungsiang – Ketua YPLP PGRI Kab. Subang',
       ibu:'Ibu Lilis Suryani, S.Pd.', ibuKet:'Guru SDN Neglasari' }
@@ -2214,7 +2215,7 @@ $$('section[data-idx]').forEach(sec => {
 $('#evAkad').textContent = CONFIG.event.akad;
 $('#evPlace').textContent = CONFIG.event.place;
 const addr = $('#evAddr');
-if (CONFIG.event.address) addr.textContent = CONFIG.event.address; else { addr.textContent = 'Alamat lengkap menyusul'; addr.classList.add('muted'); }
+if (CONFIG.event.address) addr.textContent = CONFIG.event.address; else { addr.textContent = 'Lokasi lengkap ada di tombol Google Maps'; addr.classList.add('muted'); }
 const mapBtn = $('#mapBtn');
 if (CONFIG.event.maps) mapBtn.href = CONFIG.event.maps; else { mapBtn.classList.add('off'); mapBtn.removeAttribute('target'); mapBtn.setAttribute('aria-disabled', 'true'); mapBtn.textContent = 'Lokasi Maps menyusul'; }
 const iso = d => d.toISOString().replace(/[-:]|\.\d{3}/g, '');
