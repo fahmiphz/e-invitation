@@ -24,6 +24,12 @@
 @font-face{font-family:"Amiri";src:url(assets/fonts/amiri-700.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}
 @font-face{font-family:"Noto Sans Sundanese";src:url(assets/fonts/sund-400.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:"Noto Sans Sundanese";src:url(assets/fonts/sund-500.woff2) format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"EB Garamond";src:url(assets/fonts/ebg-400-normal.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"EB Garamond";src:url(assets/fonts/ebg-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"EB Garamond";src:url(assets/fonts/ebg-500-normal.woff2) format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"EB Garamond";src:url(assets/fonts/ebg-500-italic.woff2) format("woff2");font-weight:500;font-style:italic;font-display:swap}
+@font-face{font-family:"EB Garamond";src:url(assets/fonts/ebg-600-normal.woff2) format("woff2");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:"EB Garamond";src:url(assets/fonts/ebg-600-italic.woff2) format("woff2");font-weight:600;font-style:italic;font-display:swap}
 @font-face{font-family:"Pinyon Script";src:url(assets/pinyon-script.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:"Great Vibes";src:url(assets/great-vibes.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
 :root{
@@ -1794,7 +1800,7 @@ main.v4 .q-venue.q-post::after{right:-6px!important}
 main.v4 .q-event>.sd-drape{bottom:0!important;-webkit-mask:linear-gradient(#000 calc(100% - 330px),transparent calc(100% - 90px));mask:linear-gradient(#000 calc(100% - 330px),transparent calc(100% - 90px))}
 main.v4 .q-event>.sd-drape b{display:none}
 main.v4 .q-tickets{margin-left:-6px!important;margin-right:-6px!important}
-main.v4 .q-stem-hy{left:5%!important;bottom:auto!important;top:calc(100% - 150px)!important;width:36%!important}
+main.v4 .q-stem-hy{left:1%!important;bottom:auto!important;top:calc(100% - 78px)!important;width:32%!important}
 
 /* R13 · bayangan dipindah ke pseudo-elemen: teks di dalam cermin/serbet tidak ikut ter-filter (bug render Safari) */
 main.v4 .q-tickets .q-ticket,main.v4 .q-venuewrap .q-venue.q-post,main.v4 .q-closewrap .q-closecard.q-archcard{filter:none!important;-webkit-filter:none!important;isolation:isolate;background:none!important;will-change:auto}
@@ -1835,6 +1841,12 @@ main.v4 .q-event .q-cd small{margin-top:8px!important;font:500 8.5px/1 'Jost',sa
 main.v4{font-variant-numeric:lining-nums}
 main.v4 *{font-variant-numeric:inherit}
 main.v4 .q-event .q-cd b{font-variant-numeric:lining-nums tabular-nums}
+
+/* R16 · font isi: EB Garamond (lebih terbaca dari Cormorant di ukuran kecil) */
+main.v4{--f-ital:'EB Garamond','Cormorant Garamond',Georgia,serif}
+main.v4 :is(.k-lead,.q-letter-p,.q-ayat blockquote,.q-doa,.k-hadits p,.q-venue-a,.q-venue-n,.fn,.k-full,.q-tk-t,.k-salam-t,.q-tag-t,.q-rsvp p,.q-rsvp input,.q-rsvp textarea){font-family:'EB Garamond',Georgia,serif!important}
+main.v4 :is(.k-lead,.q-letter-p,.q-ayat blockquote,.q-doa,.k-hadits p,.q-rsvp p){font-weight:400!important}
+main.v4 :is(.fn,.k-full,.q-venue-n,.q-tk-t){font-weight:500!important}
 </style>
 <g id="fl"><circle r="3.2" class="lb2"/><g class="lb2"><circle cx="0.00" cy="-4.20" r="2.4"/><circle cx="3.99" cy="-1.30" r="2.4"/><circle cx="2.47" cy="3.40" r="2.4"/><circle cx="-2.47" cy="3.40" r="2.4"/><circle cx="-3.99" cy="-1.30" r="2.4"/></g><circle r="2.1" class="gm"/></g>
 <symbol id="sdSiger" viewBox="0 -6 240 130">
