@@ -1895,10 +1895,32 @@ main.v4 .q-rsvp .k-lab,main.v4 .q-wall-h .k-lab{color:#6E3A50!important}
 main.v4 .q-formwrap .q-pen{filter:drop-shadow(4px 10px 8px rgba(40,50,80,.35))!important}
 
 /* SALINAN ORTU · cover biru, tanpa "Kepada Yth.", satu acara 19 Des */
-.pn{--pnbg:url(assets/r/cover-torn-blue.jpg?v=20261211c)!important}
+.pn{--pnbg:url(assets/r/cover-torn-blue2.jpg)!important}
+#cover{background:transparent!important}
+#cover .sky,#cover .scene{display:none!important}
+#cover .pn{left:0!important;right:0!important;width:100%!important;height:calc(50% + 16px)!important;transform:none;transition:transform 1.9s cubic-bezier(.62,0,.18,1)!important}
+#cover .pn.l{top:0!important;bottom:auto!important}
+#cover .pn.r{top:auto!important;bottom:0!important}
+#cover .pn::after{display:none!important}
+#cover .pn .pnbg{left:0!important;right:auto!important;width:100%!important;height:calc(200% - 32px)!important;background-size:100% 100%!important}
+#cover .pn.l .pnbg{top:0!important;bottom:auto!important}
+#cover .pn.r .pnbg{top:auto!important;bottom:0!important}
+#cover .pn .lcw{position:absolute;left:0;width:100%;height:calc(200% - 32px);z-index:2;pointer-events:none}
+#cover .pn.l .lcw{top:0}#cover .pn.r .lcw{bottom:0}
+#cover .pn .lcw .lcas{width:50%!important;height:100%!important;visibility:visible}
+#cover .pn .lcw .lcas.l{left:0!important;right:auto!important}
+#cover .pn .lcw .lcas.r{right:0!important;left:auto!important}
+#cover .s1 .lcf{display:none!important}
+#cover.split .pn.l{transform:translateY(-104%)!important}
+#cover.split .pn.r{transform:translateY(104%)!important}
+#cover.split .pn{filter:drop-shadow(0 0 12px rgba(30,45,80,.3))}
+#cover.leave .s1{opacity:0;transition:opacity .45s ease .05s}
+#cover.leave .s1-seal{scale:.86;transition:scale .35s cubic-bezier(.3,1.6,.5,1)}
+main.v4.ortu-in{transform:scale(1.035);opacity:.0;transform-origin:50% 30vh}
+main.v4.ortu-in.ortu-show{transform:none;opacity:1;transition:transform 2.1s cubic-bezier(.2,.7,.2,1),opacity 1.4s ease .15s}
 .s1 .c-guest{display:none!important}
 .s1-line.sd-rb{background:linear-gradient(180deg,#a9bddb 0,#d4e0f1 30%,#eef3fb 45%,#a7bad8 70%,#8da3c6 100%)!important;box-shadow:0 3px 6px -2px rgba(40,60,100,.3)!important}
-#cover .s1 .s1-hint{color:#41557E!important}
+.s1-hint{color:#41557E!important}
 main.v4 .q-tickets{justify-content:center!important}
 main.v4 .q-tickets .q-ticket.t1{flex:0 0 214px!important;width:214px!important;padding:46% 13% 22%!important}
 main.v4 .q-ticket .q-tk-h{white-space:normal!important;font-size:22px!important;line-height:1.05!important}
@@ -2702,8 +2724,17 @@ function layoutCover() {
 
   /* panel pintu & pita tumpal */
   const fw = Math.round(Math.min(W * .5, H * .26, 250));
-  $('#pnL').innerHTML = panelSVG(W / 2, H, 3, false) + `<div class="pnbg"></div><img class="lcas l" src="assets/r/lily-cascade.webp?v=20261211c" alt="" draggable="false">`;
-  $('#pnR').innerHTML = panelSVG(W / 2, H, 8, true) + `<div class="pnbg"></div><img class="lcas r" src="assets/r/lily-cascade-2.webp?v=20261211c" alt="" draggable="false">`;
+  const LW = `<div class="lcw"><img class="lcas l" src="assets/r/lily-cascade.webp?v=20261211c" alt="" draggable="false"><img class="lcas r" src="assets/r/lily-cascade-2.webp?v=20261211c" alt="" draggable="false"></div>`;
+  $('#pnL').innerHTML = `<div class="pnbg"></div>` + LW;
+  $('#pnR').innerHTML = `<div class="pnbg"></div>` + LW;
+  { // garis sobek: titik acak bersama, atas & bawah saling melengkapi
+    let x = 0, pts = []; const rnd = (a, b) => a + Math.random() * (b - a);
+    while (x < 100) { pts.push([x, rnd(-11, 11)]); x += rnd(1.6, 4.2); } pts.push([100, rnd(-8, 8)]);
+    const top = pts.map(([px, d]) => `${px}% calc(100% - 16px + ${d.toFixed(1)}px)`).reverse().join(',');
+    const bot = pts.map(([px, d]) => `${px}% calc(16px + ${d.toFixed(1)}px)`).join(',');
+    $('#pnL').style.clipPath = `polygon(0 0,100% 0,${top})`;
+    $('#pnR').style.clipPath = `polygon(${bot},100% 100%,0 100%)`;
+  }
   const tum = `<svg xmlns='http://www.w3.org/2000/svg' width='26' height='22' viewBox='0 0 26 22'><path d='M0 0H26L13 20Z' fill='%23E7A3BD'/><path d='M7 0H19L13 9Z' fill='%23FBE4EC'/></svg>`;
   $('#tumpal').style.backgroundImage = `url("data:image/svg+xml;utf8,${tum}")`;
   if (wasOn) ['floraB', 'floraF'].forEach(id => $('#' + id).classList.add('on'));
@@ -2814,13 +2845,13 @@ $('#openBtn').addEventListener('click', () => { playMusic(); setTimeout(() => mB
 function enterDirect() {
   if (stage !== 0) return; stage = 2;
   document.body.classList.remove('locked');
-  cover.classList.add('leave');
-  $('main.v4').classList.add('live'); scrollTo(0, 0);
-  const done = () => { $('#hero').classList.add('go'); observe(); };
-  if (reduce) { cover.classList.add('gone'); done(); return; }
-  cover.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 900, delay: 350, easing: 'ease', fill: 'forwards' });
-  setTimeout(done, 650);
-  setTimeout(() => cover.classList.add('gone'), 1300);
+  cover.classList.add('leave');                       // logo & teks memudar, segel ditekan
+  const m = $('main.v4'); m.classList.add('live'); scrollTo(0, 0);
+  if (reduce) { cover.classList.add('gone'); $('#hero').classList.add('go'); observe(); return; }
+  m.classList.add('ortu-in');
+  setTimeout(() => { cover.classList.add('split'); m.classList.add('ortu-show'); }, 420);   // kertas terbelah atas-bawah
+  setTimeout(() => { $('#hero').classList.add('go'); observe(); }, 1250);
+  setTimeout(() => { cover.classList.add('gone'); m.classList.remove('ortu-in', 'ortu-show'); }, 2600);
 }
 $('#openBtn').addEventListener('click', enterDirect);
 $('.s1-seal').addEventListener('click', () => $('#openBtn').click());
