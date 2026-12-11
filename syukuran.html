@@ -1894,6 +1894,13 @@ main.v4 .q-rsvp::after{background:radial-gradient(130% 55% at 50% 0,rgba(255,255
 main.v4 .q-rsvp .k-lab,main.v4 .q-wall-h .k-lab{color:#3B5066!important}
 main.v4 .q-formwrap .q-pen{filter:drop-shadow(4px 10px 8px rgba(40,50,80,.35))!important}
 
+/* R21 · nama orang tua kembali di bawah tiap mempelai; kartu "Kami yang berbahagia" disembunyikan */
+main.v4 .q-famcard{display:none!important}
+main.v4 .k-parents{margin-top:16px;padding-top:14px;border-top:1px solid rgba(119,139,167,.3);text-align:center}
+main.v4 .k-parents .k-pof{font:500 9.5px/1 'Jost',sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#556A84;margin-bottom:9px}
+main.v4 .k-parents .k-pn{font:500 17px/1.35 'EB Garamond',Georgia,serif;color:#2B3452}
+main.v4 .k-parents .k-pamp{font:italic 400 18px/1 'EB Garamond',serif;color:#778BA7;margin:3px 0}
+
 /* SALINAN ORTU · cover biru, tanpa "Kepada Yth.", satu acara 19 Des */
 .pn{--pnbg:url(assets/r/cover-torn-blue2.jpg)!important}
 #cover{background:transparent!important}
@@ -1924,6 +1931,8 @@ main.v4.ortu-in.ortu-show{transform:none;opacity:1;transition:transform 2.1s cub
 main.v4 .q-tickets{justify-content:center!important}
 main.v4 .q-tickets .q-ticket.t1{flex:0 0 214px!important;width:214px!important;padding:46% 13% 22%!important}
 main.v4 .q-ticket .q-tk-h{white-space:normal!important;font-size:22px!important;line-height:1.05!important}
+main.v4 .q-famcard{display:block!important}
+main.v4 .k-parents{display:none!important}
 main.v4 .k-turut{margin-top:24px;padding-top:20px;border-top:1px solid rgba(107,124,152,.28)}
 main.v4 .k-turut .fn{margin-top:6px}
 main.v4 .k-turut .k-lab{margin-bottom:8px}
@@ -2169,7 +2178,7 @@ main.v4 .k-turut .k-lab{margin-bottom:8px}
 const CONFIG = {
   first: 'pria',
   wanita: { nick:'Dhila', full:'Fadhilah Rizki Moyana, S.Gz.', child:'Putri kedua dari',
-            father:'Bpk. Abdul Rohman, S.Pd.', mother:'Ibu Lilis Suryani, S.Pd.', photo:'assets/bride.webp?v=20261211c' },
+            father:'Bpk. Abdul Rohman, S.Pd.', mother:'Ibu Imas Suarsih', photo:'assets/bride.webp?v=20261211c' },
   pria:   { nick:'Fahmi', full:'Mochamad Fahmi Pahrezi, S.Pd.', child:'Putra pertama dari',
             father:'Bpk. Aom Sulaeman, S.Pd.I.', mother:'Ibu Oom Andriani, S.Pd.', photo:'assets/groom.webp?v=20261211c' },
   event:  { start:'2026-12-19T08:00:00+07:00', end:'2026-12-19T12:00:00+07:00',
@@ -2181,7 +2190,7 @@ const CONFIG = {
     { ayah:'Bpk. Aom Sulaeman, S.Pd.I.', ayahKet:'Guru SMP & SMK Islam Sunan Ampel',
       ibu:'Ibu Oom Andriani, S.Pd.', ibuKet:'Kepala Sekolah SDN Lebakgede – Sumedang' },
     { ayah:'Bpk. Abdul Rohman, S.Pd.', ayahKet:'Ketua PGRI Tanjungsiang – Ketua YPLP PGRI Kab. Subang',
-      ibu:'Ibu Lilis Suryani, S.Pd.', ibuKet:'Guru SDN Neglasari' }
+      ibu:'Ibu Imas Suarsih', ibuKet:'' }
   ],
   wa: '6285122422174',    // nomor WA penerima RSVP
   ucapanDb: { url:'https://jxeamarqyxlwqsmavinq.supabase.co', key:'sb_publishable_jtD-G3AAHebItKhlAWOeWw_NBAexUA9', tag:'ortu' },  // Supabase: ucapan bersama
@@ -2467,8 +2476,11 @@ const people = $('#people');
       <img class="q-cres q-cres-f" src="assets/blue/g-${cr}-front.webp?v=20261211c" alt="" aria-hidden="true" loading="lazy" draggable="false">
     </div>
     <div class="q-card q-ptag rv q-drop" style="--rd:.2s"><p class="k-lab">${p === CONFIG.wanita ? 'The Bride' : 'The Groom'}</p>
-    <h3 class="k-nick"></h3><p class="k-full"></p></div>`;
+    <h3 class="k-nick"></h3><p class="k-full"></p>
+    <div class="k-parents"><p class="k-pof"></p><p class="k-pn"></p><p class="k-pamp">&amp;</p><p class="k-pn"></p></div></div>`;
   $('.k-nick', art).textContent = p.nick; $('.k-full', art).textContent = p.full;
+  $('.k-pof', art).textContent = p === CONFIG.wanita ? 'Putri dari' : 'Putra dari';
+  const pn = $$('.k-pn', art); pn[0].textContent = p.father; pn[1].textContent = p.mother;
   people.appendChild(art);
   if (i === 0) { const amp = document.createElement('div'); amp.className = 'k-amp q-rings rv'; amp.setAttribute('aria-hidden', 'true'); amp.innerHTML = '<img src="assets/obj/rings-p.webp?v=20261211c" alt="" loading="lazy" draggable="false"><span>&amp;</span>'; people.appendChild(amp); }
 });
