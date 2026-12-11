@@ -1862,6 +1862,32 @@ main.v4 :is(.fn,.k-full,.q-venue-n,.q-tk-t){font-weight:500!important}
 .pnbg{background-size:100% 100%!important;background-position:0 0!important}
 .s1::before{display:none!important}
 .s1-line.sd-rb{width:86vw!important;max-width:420px!important}
+
+/* R19 · Doa Restu: latar kertas pink (setema cover), kartu kertas sobek, lily & pena asli */
+main.v4 .q-rsvp{background:url(assets/obj/pink-paper.jpg) center top/100% auto repeat-y!important}
+main.v4 .q-rsvp::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 60% at 50% 0,rgba(255,250,248,.28),transparent 70%);pointer-events:none;z-index:0}
+main.v4 .q-rsvp>*{position:relative;z-index:1}
+main.v4 .q-rsvp .k-lab{color:#7E4458!important}
+main.v4 .q-rsvp .k-h2{color:#2B3452!important}
+main.v4 .q-rsvp .k-lead{color:#3B3A55!important}
+main.v4 .q-formwrap{position:relative;max-width:360px!important;margin:30px auto 0!important;padding-top:6px}
+main.v4 .q-formwrap .q-form{border-style:solid!important;border-width:44px!important;border-color:transparent!important;border-image:url(assets/obj/torn-card.webp) 110 fill / 44px stretch!important;
+ background:none!important;box-shadow:none!important;outline:0!important;padding:26px 10px 14px!important;filter:none!important;rotate:-.6deg}
+main.v4 .q-formwrap .q-form::before,main.v4 .q-formwrap .q-form::after{display:none!important}
+main.v4 .q-rlily{position:absolute;width:52%;left:-12%;top:-58px;z-index:3;pointer-events:none}
+main.v4 .q-formwrap .q-pen{display:block!important;position:absolute;width:62%;right:-10%;bottom:-34px;left:auto;top:auto;z-index:3;rotate:-28deg;filter:drop-shadow(4px 10px 8px rgba(80,40,55,.35));pointer-events:none}
+main.v4 .q-wall{max-width:360px!important;margin:64px auto 0!important;background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
+main.v4 .q-wall-h .k-lab{color:#7E4458!important}
+main.v4 .q-wall-h{border-bottom:1px solid rgba(126,68,88,.3)!important}
+main.v4 .q-wall-stat{color:#3B3A55!important}
+main.v4 .q-wishes .q-wish{border-style:solid!important;border-width:22px!important;border-color:transparent!important;border-image:url(assets/obj/torn-card.webp) 110 fill / 22px stretch!important;background:none!important;box-shadow:none!important;padding:4px 6px!important;margin:0 0 6px!important}
+main.v4 .q-wishes .q-wish:nth-child(odd){rotate:-.5deg}main.v4 .q-wishes .q-wish:nth-child(even){rotate:.5deg}
+main.v4 .q-wishes .q-wish-empty{border-style:solid!important;border-width:30px!important;border-color:transparent!important;border-image:url(assets/obj/torn-card.webp) 110 fill / 30px stretch!important;background:none!important;padding:8px 10px 14px!important}
+main.v4 .q-angklung{filter:drop-shadow(0 10px 10px rgba(80,40,55,.3))}
+main.v4 .q-rsvp .k-foot{color:#5A3E52!important}
+main.v4 .q-formwrap{margin-top:60px!important}
+main.v4 .q-rlily{width:44%!important;left:-9%!important;top:-34px!important}
+main.v4 .q-formwrap .q-pen{width:54%!important;right:-8%!important;bottom:62px!important}
 </style>
 <g id="fl"><circle r="3.2" class="lb2"/><g class="lb2"><circle cx="0.00" cy="-4.20" r="2.4"/><circle cx="3.99" cy="-1.30" r="2.4"/><circle cx="2.47" cy="3.40" r="2.4"/><circle cx="-2.47" cy="3.40" r="2.4"/><circle cx="-3.99" cy="-1.30" r="2.4"/></g><circle r="2.1" class="gm"/></g>
 <symbol id="sdSiger" viewBox="0 -6 240 130">
@@ -1942,7 +1968,6 @@ main.v4 :is(.fn,.k-full,.q-venue-n,.q-tk-t){font-weight:500!important}
       <article class="q-archcard q-name rv q-drop">
         <p class="k-lab">The Wedding of</p>
         <h1 class="k-names"><span data-name="a"></span><i>&amp;</i><span data-name="b"></span></h1>
-        <p class="q-aksara" lang="su" title="Dhila jeung Fahmi dalam aksara Sunda">ᮓᮤᮜ ᮏᮩᮀ ᮖᮠ᮪ᮙᮤ</p>
         <p class="q-name-date" data-date-long></p>
       </article>
     </div>
@@ -2045,6 +2070,7 @@ main.v4 :is(.fn,.k-full,.q-venue-n,.q-tk-t){font-weight:500!important}
     <h2 class="k-h2 rv">Kehadiran &amp; Ucapan</h2>
     <p class="k-lead rv">Konfirmasi kehadiran dan titipkan doa terbaikmu untuk kedua mempelai.</p>
     <div class="q-formwrap">
+      <img class="q-rlily rv q-drop" style="--rd:.25s" loading="lazy" src="assets/obj/rsvp-lily.webp" alt="" aria-hidden="true" draggable="false">
       <div class="q-ruled q-form rv q-drop">
       <form id="rsvpForm" novalidate>
         <div class="k-fld"><label for="fName">Nama / username</label><input id="fName" type="text" autocomplete="name" maxlength="40" placeholder="cth. Rina atau @rina.sari" required></div>
@@ -2073,7 +2099,7 @@ main.v4 :is(.fn,.k-full,.q-venue-n,.q-tk-t){font-weight:500!important}
         </div>
       </div>
       </div>
-      <img class="q-pen rv q-drop" style="--rd:.35s" loading="lazy" src="assets/v5/pen.webp" alt="" aria-hidden="true" draggable="false">
+      <img class="q-pen rv q-drop" style="--rd:.35s" loading="lazy" src="assets/obj/pen-silver.webp" alt="" aria-hidden="true" draggable="false">
     </div>
     <div class="q-wall">
       <button type="button" class="q-angklung" id="angklung" aria-label="Angklung"><img class="q-angklung-img" src="assets/r/angklung.webp" width="140" height="300" alt="" loading="lazy" draggable="false"></button>
