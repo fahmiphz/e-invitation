@@ -1901,6 +1901,21 @@ main.v4 .k-parents .k-pof{font:500 9.5px/1 'Jost',sans-serif;letter-spacing:.28e
 main.v4 .k-parents .k-pn{font:500 17px/1.35 'EB Garamond',Georgia,serif;color:#2B3452}
 main.v4 .k-parents .k-pamp{font:italic 400 18px/1 'EB Garamond',serif;color:#778BA7;margin:3px 0}
 
+/* R22 · Tanda Kasih: kartu BNI di atas amplop */
+main.v4 .q-gift{background:url(assets/ly/paper.jpg?v=20261211c) center top/100% auto repeat-y!important;text-align:center;padding-bottom:84px!important}
+main.v4 .q-giftwrap{position:relative;width:min(330px,86%);margin:40px auto 0;aspect-ratio:1.08}
+main.v4 .q-giftwrap .q-env{position:absolute!important;left:50%!important;right:auto!important;top:auto!important;bottom:2%!important;width:104%!important;max-width:none!important;height:auto!important;transform:translateX(-50%) rotate(4deg)!important;margin:0!important;rotate:none!important;filter:drop-shadow(0 14px 16px rgba(60,50,40,.28));opacity:1!important}
+main.v4 .q-bni{position:absolute;left:3%;right:3%;top:0;aspect-ratio:1200/756;rotate:-4deg;border-radius:4.6%/7.4%;filter:drop-shadow(0 18px 18px rgba(20,40,60,.35)) drop-shadow(0 2px 3px rgba(20,40,60,.25));container-type:inline-size}
+main.v4 .q-bni-bg{position:absolute;inset:0;width:100%;height:100%}
+main.v4 .q-bni-num{position:absolute;left:9%;top:59%;margin:0;font:500 8.2cqw/1 'Jost',sans-serif;letter-spacing:.07em;color:#F4F6F8;text-shadow:0 1px 0 rgba(255,255,255,.35),0 -1px 0 rgba(0,0,0,.35),0 2px 4px rgba(0,0,0,.25);font-variant-numeric:tabular-nums lining-nums}
+main.v4 .q-bni-name{position:absolute;left:9%;top:79%;margin:0;font:500 4.4cqw/1 'Jost',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#EEF2F4;text-shadow:0 -1px 0 rgba(0,0,0,.3),0 1px 0 rgba(255,255,255,.25)}
+main.v4 .q-bni-meta{margin-top:22px;font:400 15px/1.5 'EB Garamond',serif;color:#3B4157}
+main.v4 .q-bni-meta b{font-weight:500;color:#2B3452}
+main.v4 .q-copy{margin-top:16px;display:inline-flex;align-items:center;gap:8px;padding:13px 26px;border:0;border-radius:999px;background:#2B3452;color:#fff;font:500 10.5px/1 'Jost',sans-serif;letter-spacing:.24em;text-transform:uppercase;cursor:pointer;box-shadow:0 10px 20px -12px rgba(30,40,70,.6);transition:transform .2s,background .3s}
+main.v4 .q-copy:active{transform:scale(.97)}
+main.v4 .q-copy.done{background:#4E7A63}
+
+main.v4 .q-gift{display:none!important}
 /* SALINAN ORTU · cover biru, tanpa "Kepada Yth.", satu acara 19 Des */
 .pn{--pnbg:url(assets/r/cover-torn-blue2.jpg)!important}
 #cover{background:transparent!important}
@@ -2091,6 +2106,23 @@ main.v4 .k-turut .k-lab{margin-bottom:8px}
   </section>
 
 <!-- G · PENUTUP: kartu lengkung + cap, rangkaian rebah di kakinya, kartu keluarga -->
+  <!-- TANDA KASIH · rekening BNI -->
+  <section class="q-sec q-gift">
+    <p class="k-lab rv">Tanda Kasih</p>
+    <h2 class="k-h2 rv">Amplop Digital</h2>
+    <p class="k-lead rv">Doa restu Bapak/Ibu/Saudara/i adalah karunia terindah bagi kami. Namun jika ingin memberikan tanda kasih, dapat melalui rekening berikut.</p>
+    <div class="q-giftwrap rv q-drop">
+      <img class="q-env" src="assets/v5/envelope.webp?v=20261211d" alt="" aria-hidden="true" loading="lazy" draggable="false">
+      <div class="q-bni" role="group" aria-label="Rekening BNI atas nama Fadhilah Rizki Moyana">
+        <img class="q-bni-bg" src="assets/gift/bni-card.webp?v=20261211d" alt="" aria-hidden="true" loading="lazy" draggable="false">
+        <p class="q-bni-num">2008 153 115</p>
+        <p class="q-bni-name">Fadhilah Rizki Moyana</p>
+      </div>
+    </div>
+    <p class="q-bni-meta rv">Bank BNI · a.n. <b>Fadhilah Rizki Moyana</b></p>
+    <button class="q-copy rv" type="button" data-copy="2008153115"><span>Salin Nomor Rekening</span></button>
+  </section>
+
   <section class="q-sec q-close">
     <div class="q-doves rv" aria-hidden="true"><img class="d1" src="assets/v10/dove15.webp?v=20261211c" alt="" loading="lazy" draggable="false"><img class="d2" src="assets/v10/dove7.webp?v=20261211c" alt="" loading="lazy" draggable="false"></div>
     <div class="q-closewrap">
@@ -3003,6 +3035,15 @@ $('#copyBtn').onclick = async () => {
   try { await navigator.clipboard.writeText(lastMsg); toast('Pesan tersalin'); } catch (e) { toast('Gagal menyalin, salin manual dari teks di atas'); }
 };
 })();
+
+/* salin nomor rekening */
+document.querySelectorAll('.q-copy').forEach(b => b.addEventListener('click', async () => {
+  const v = b.dataset.copy, sp = b.querySelector('span');
+  try { await navigator.clipboard.writeText(v); }
+  catch (e) { const t = document.createElement('textarea'); t.value = v; t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); } catch (_) {} t.remove(); }
+  b.classList.add('done'); sp.textContent = 'Tersalin ✓';
+  setTimeout(() => { b.classList.remove('done'); sp.textContent = 'Salin Nomor Rekening'; }, 2200);
+}));
 </script>
 
 
