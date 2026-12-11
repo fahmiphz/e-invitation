@@ -1521,6 +1521,7 @@ main.v4 .q-event .sd-knot i{background:linear-gradient(135deg,#f6e9c8,#BC8997);b
     <div class="pn r" id="pnR"></div>
     <div id="flies1" aria-hidden="true"></div>
     <div class="s1">
+      <div class="lcf" aria-hidden="true"><img class="lcas l" src="assets/r/lily-cascade.webp" alt="" draggable="false"><img class="lcas r" src="assets/r/lily-cascade-2.webp" alt="" draggable="false"></div>
       <button class="logo-hit" id="openBtn" type="button" aria-label="Buka undangan Dhila dan Fahmi"><img src="assets/r/logo-df-navy.webp" alt="Monogram D F" draggable="false"></button>
       <div class="s1-line sd-rb"><button class="s1-seal" type="button" aria-label="Buka undangan"><img src="assets/v5/seal.webp" alt="" draggable="false"></button></div>
       <p class="c-guest">Kepada Yth.<strong id="guestName">Bapak/Ibu/Saudara/i</strong></p>
@@ -1847,6 +1848,14 @@ main.v4{--f-ital:'EB Garamond','Cormorant Garamond',Georgia,serif}
 main.v4 :is(.k-lead,.q-letter-p,.q-ayat blockquote,.q-doa,.k-hadits p,.q-venue-a,.q-venue-n,.fn,.k-full,.q-tk-t,.k-salam-t,.q-tag-t,.q-rsvp p,.q-rsvp input,.q-rsvp textarea){font-family:'EB Garamond',Georgia,serif!important}
 main.v4 :is(.k-lead,.q-letter-p,.q-ayat blockquote,.q-doa,.k-hadits p,.q-rsvp p){font-weight:400!important}
 main.v4 :is(.fn,.k-full,.q-venue-n,.q-tk-t){font-weight:500!important}
+
+/* R17 · lily cover di depan panel vellum (tidak buram) */
+#cover .s1 .lcf{position:absolute;inset:0;z-index:0;pointer-events:none}
+#cover .s1 .lcf .lcas{width:50%;height:100%}
+#cover .s1 .lcf .lcas.l{left:0;right:auto}
+#cover .s1 .lcf .lcas.r{right:0;left:auto}
+#cover .pn .lcas{visibility:hidden}
+#cover.leave .pn .lcas,#cover.opened1 .pn .lcas{visibility:visible}
 </style>
 <g id="fl"><circle r="3.2" class="lb2"/><g class="lb2"><circle cx="0.00" cy="-4.20" r="2.4"/><circle cx="3.99" cy="-1.30" r="2.4"/><circle cx="2.47" cy="3.40" r="2.4"/><circle cx="-2.47" cy="3.40" r="2.4"/><circle cx="-3.99" cy="-1.30" r="2.4"/></g><circle r="2.1" class="gm"/></g>
 <symbol id="sdSiger" viewBox="0 -6 240 130">
