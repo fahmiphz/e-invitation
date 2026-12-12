@@ -1895,7 +1895,7 @@ main.v4 .q-rsvp .k-lab,main.v4 .q-wall-h .k-lab{color:#6E3A50!important}
 main.v4 .q-formwrap .q-pen{filter:drop-shadow(4px 10px 8px rgba(40,50,80,.35))!important}
 
 /* R21 · nama orang tua kembali di bawah tiap mempelai; kartu "Kami yang berbahagia" disembunyikan */
-main.v4 .q-famcard{display:none!important}
+
 main.v4 .k-parents{margin-top:16px;padding-top:14px;border-top:1px solid rgba(176,122,138,.3);text-align:center}
 main.v4 .k-parents .k-pof{font:500 9.5px/1 'Jost',sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#8E5468;margin-bottom:9px}
 main.v4 .k-parents .k-pn{font:500 17px/1.35 'EB Garamond',Georgia,serif;color:#2B3452}
@@ -1918,6 +1918,7 @@ main.v4 .q-giftwrap2{aspect-ratio:1200/756!important;margin-top:56px!important}
 main.v4 .q-giftwrap2 .q-bca{rotate:3deg}
 
 main.v4 .q-gift{display:none!important}
+main.v4 .k-parents{display:none!important}
 /* SALINAN KELUARGA MEMPELAI WANITA · cover 1 langsung ke isi (tanpa scene rumah) */
 #cover{background:transparent!important}
 #cover .sky,#cover .scene{display:none!important}
@@ -2188,7 +2189,7 @@ main.v4.k-in.k-show{transform:none;opacity:1;transition:transform 2.1s cubic-bez
 const CONFIG = {
   first: 'wanita',
   wanita: { nick:'Dhila', full:'Fadhilah Rizki Moyana, S.Gz.', child:'Putri kedua dari',
-            father:'Bpk. Abdul Rohman, S.Pd.', mother:'Ibu Imas Suarsih', photo:'assets/bride.webp?v=20261211c' },
+            father:'Bpk. Abdul Rohman, S.Pd.', mother:'Ibu Lilis Suryani, S.Pd.', photo:'assets/bride.webp?v=20261211c' },
   pria:   { nick:'Fahmi', full:'Mochamad Fahmi Pahrezi, S.Pd.', child:'Putra pertama dari',
             father:'Bpk. Aom Sulaeman, S.Pd.I.', mother:'Ibu Oom Andriani, S.Pd.', photo:'assets/groom.webp?v=20261211c' },
   event:  { start:'2026-12-21T08:00:00+07:00', end:'2026-12-21T12:00:00+07:00',
@@ -2198,7 +2199,7 @@ const CONFIG = {
             maps:'https://www.google.com/maps/search/?api=1&query=Desa+Sirap+Tanjungsiang+Subang' },  // ganti dengan link sharelok kalau ada
   keluarga: [             // "Kami yang berbahagia" (sesuai undangan fisik)
     { ayah:'Bpk. Abdul Rohman, S.Pd.', ayahKet:'Ketua PGRI Tanjungsiang – Ketua YPLP PGRI Kab. Subang',
-      ibu:'Ibu Imas Suarsih', ibuKet:'' },
+      ibu:'Ibu Lilis Suryani, S.Pd.', ibuKet:'Guru SDN Neglasari' },
     { ayah:'Bpk. Aom Sulaeman, S.Pd.I.', ayahKet:'Guru SMP & SMK Islam Sunan Ampel',
       ibu:'Ibu Oom Andriani, S.Pd.', ibuKet:'Kepala Sekolah SDN Lebakgede – Sumedang' }
   ],
