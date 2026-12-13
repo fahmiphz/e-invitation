@@ -1526,8 +1526,8 @@ main.v4 .q-event .sd-knot i{background:linear-gradient(135deg,#f6e9c8,#8A9DBB);b
     <div class="pn r" id="pnR"></div>
     <div id="flies1" aria-hidden="true"></div>
     <div class="s1">
-      <div class="lcf" aria-hidden="true"><img class="lcas l" src="assets/blue/lily-cascade.webp?v=20261213a" alt="" draggable="false"><img class="lcas r" src="assets/blue/lily-cascade-2.webp?v=20261213a" alt="" draggable="false"></div>
-      <button class="logo-hit" id="openBtn" type="button" aria-label="Buka undangan Fahmi dan Dhila"><img src="assets/r/logo-df-navy.webp?v=20261211c" alt="Monogram D F" draggable="false"></button>
+      <div class="lcf" aria-hidden="true"><img class="lcas l" src="assets/biru/orn-sunda-l.webp?v=20261214c" alt="" draggable="false"><img class="lcas r" src="assets/biru/orn-sunda-r.webp?v=20261214c" alt="" draggable="false"></div>
+      <button class="logo-hit" id="openBtn" type="button" aria-label="Buka undangan Fahmi dan Dhila"><img src="assets/r/logo-df-navy-plain.webp?v=20261214c" alt="Monogram D F" draggable="false"></button>
       <div class="s1-line sd-rb"><button class="s1-seal" type="button" aria-label="Buka undangan"><img src="assets/blue/seal.webp?v=20261213a" alt="" draggable="false"></button></div>
       <p class="c-guest">Kepada Yth.<strong id="guestName">Bapak/Ibu/Saudara/i</strong></p>
       <p class="s1-hint">Ketuk untuk membuka</p>
@@ -2759,8 +2759,8 @@ function layoutCover() {
 
   /* panel pintu & pita tumpal */
   const fw = Math.round(Math.min(W * .5, H * .26, 250));
-  $('#pnL').innerHTML = panelSVG(W / 2, H, 3, false) + `<div class="pnbg"></div><img class="lcas l" src="assets/blue/lily-cascade.webp?v=20261213a" alt="" draggable="false">`;
-  $('#pnR').innerHTML = panelSVG(W / 2, H, 8, true) + `<div class="pnbg"></div><img class="lcas r" src="assets/blue/lily-cascade-2.webp?v=20261213a" alt="" draggable="false">`;
+  $('#pnL').innerHTML = panelSVG(W / 2, H, 3, false) + `<div class="pnbg"></div><img class="lcas l" src="assets/biru/orn-sunda-l.webp?v=20261214c" alt="" draggable="false">`;
+  $('#pnR').innerHTML = panelSVG(W / 2, H, 8, true) + `<div class="pnbg"></div><img class="lcas r" src="assets/biru/orn-sunda-r.webp?v=20261214c" alt="" draggable="false">`;
   const tum = `<svg xmlns='http://www.w3.org/2000/svg' width='26' height='22' viewBox='0 0 26 22'><path d='M0 0H26L13 20Z' fill='%23A9BFE1'/><path d='M7 0H19L13 9Z' fill='%23F8F3E7'/></svg>`;
   $('#tumpal').style.backgroundImage = `url("data:image/svg+xml;utf8,${tum}")`;
   if (wasOn) ['floraB', 'floraF'].forEach(id => $('#' + id).classList.add('on'));
