@@ -3014,7 +3014,6 @@ $('#rsvpForm').addEventListener('submit', async e => {
   toast(sent || !DB ? 'Terima kasih, ucapanmu sudah terkirim' : 'Ucapan tersimpan, tapi gagal dikirim ke server');
   lastMsg = `Assalamu'alaikum, saya ${name} ingin mengonfirmasi kehadiran pada pernikahan ${A.nick} & ${B.nick} (${dnum} ${mon} ${yr}).\nKehadiran: ${att}` + (att === 'Hadir' ? `\nJumlah tamu: ${count}` : '') + `\nUcapan: ${note}`;
   $('#resMsg').textContent = lastMsg;
-  if (CONFIG.wa) { const wa = $('#waBtn'); wa.href = `https://wa.me/${CONFIG.wa}?text=${encodeURIComponent(lastMsg)}`; wa.hidden = false; $('#result').hidden = false; }
   wishBox.firstElementChild?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
 });
 $('#copyBtn').onclick = async () => {
