@@ -63,7 +63,7 @@ details textarea{margin-top:10px;min-height:280px;font-size:14px;line-height:1.5
   <header>
     <div class="eyebrow">Kirim Undangan</div>
     <h1>Dhila &amp; Fahmi</h1>
-    <p class="sub">Senin, 21 Desember 2026</p>
+    <p class="sub">Keluarga Mempelai Wanita · 21 Desember 2026</p>
     <ol class="steps">
       <li>Ketik nama tamu</li>
       <li>Tekan <b>Tambah</b></li>
@@ -98,9 +98,9 @@ details textarea{margin-top:10px;min-height:280px;font-size:14px;line-height:1.5
 <div class="toast" id="toast"></div>
 
 <script>
-const PATH = '/';
-const KEY = 'kirim-utama';
-const DEFAULT_TPL = "Assalamu'alaikum Warahmatullahi Wabarakatuh\n\nKepada Yth.\n*{nama}*\n\nTanpa mengurangi rasa hormat, perkenankan kami mengundang Bapak/Ibu/Saudara/i untuk hadir di acara pernikahan:\n\n*Dhila & Fahmi*\nSenin, 21 Desember 2026\nKediaman Mempelai Wanita, Desa Sirap, Tanjungsiang, Subang\n\nInfo lengkap acara dan lokasi bisa dibuka di link berikut:\n{link}\n\nMerupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.\n\nWassalamu'alaikum Warahmatullahi Wabarakatuh\n\nKami yang berbahagia,\nDhila & Fahmi";
+const PATH = '/keluarga';
+const KEY = 'kirim-keluarga';
+const DEFAULT_TPL = "Assalamu'alaikum Warahmatullahi Wabarakatuh\n\nKepada Yth.\n*{nama}*\n\nTanpa mengurangi rasa hormat, perkenankan kami mengundang Bapak/Ibu/Saudara/i untuk hadir di acara pernikahan:\n\n*Dhila & Fahmi*\nSenin, 21 Desember 2026\nKediaman Mempelai Wanita, Desa Sirap, Tanjungsiang, Subang\n\nInfo lengkap acara dan lokasi bisa dibuka di link berikut:\n{link}\n\nMerupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.\n\nWassalamu'alaikum Warahmatullahi Wabarakatuh\n\nKami yang berbahagia,\nKeluarga Bpk. Abdul Rohman, S.Pd.";
 
 const $ = s => document.querySelector(s);
 const store = {
