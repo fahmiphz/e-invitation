@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Kirim Undangan · Fahmi & Dhila</title>
+<style>
+@font-face{font-family:"CG";src:url(/assets/fonts/cg-500-italic.woff2) format("woff2");font-weight:500;font-style:italic;font-display:swap}
+@font-face{font-family:"Jost";src:url(/assets/fonts/jost-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Jost";src:url(/assets/fonts/jost-500.woff2) format("woff2");font-weight:500;font-display:swap}
+:root{--ac:#3E5F92;--ac-s:#E3EBF6;--ink:#2B2F3E;--mut:#7A7F8E;--line:#E7E2DC;--bg:#FBF8F4;--ok:#3F7A5C}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.5 "Jost",system-ui,sans-serif}
+.wrap{max-width:520px;margin:0 auto;padding:28px 18px 120px}
+header{text-align:center;margin-bottom:22px}
+.eyebrow{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--mut)}
+h1{margin:6px 0 4px;font:italic 500 38px/1.1 "CG",Georgia,serif;color:var(--ac)}
+.sub{margin:0;color:var(--mut);font-size:13.5px}
+.steps{display:flex;gap:8px;margin:18px 0 0;padding:0;list-style:none;counter-reset:s}
+.steps li{flex:1;padding:10px 8px;border-radius:12px;background:#fff;border:1px solid var(--line);font-size:12px;line-height:1.35;text-align:center;color:var(--mut);counter-increment:s}
+.steps li::before{content:counter(s);display:block;margin:0 auto 4px;width:22px;height:22px;border-radius:50%;background:var(--ac-s);color:var(--ac);font:500 12px/22px "Jost"}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:16px}
+label{display:block;font-size:12.5px;font-weight:500;margin:0 0 6px}
+label small{font-weight:400;color:var(--mut)}
+input,textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;outline:none;transition:border-color .2s,box-shadow .2s}
+input:focus,textarea:focus{border-color:var(--ac);box-shadow:0 0 0 3px var(--ac-s)}
+.row{margin-bottom:12px}
+.hint{margin:6px 0 0;font-size:12px;color:var(--mut)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:0;border-radius:12px;padding:12px 16px;font:500 14px/1 "Jost";cursor:pointer;text-decoration:none;-webkit-tap-highlight-color:transparent;transition:transform .12s,background .2s}
+.btn:active{transform:scale(.97)}
+.btn-main{width:100%;background:var(--ac);color:#fff;padding:14px}
+.btn-wa{background:#1F8F55;color:#fff;flex:1}
+.btn-ghost{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.btn svg{width:17px;height:17px;flex:none}
+.listhead{display:flex;align-items:baseline;justify-content:space-between;margin:26px 2px 8px}
+.listhead h2{margin:0;font-size:14px;font-weight:500}
+.listhead span{font-size:12px;color:var(--mut)}
+.empty{padding:26px 16px;text-align:center;color:var(--mut);font-size:13px;border:1px dashed var(--line);border-radius:16px}
+.g{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px;transition:opacity .3s}
+.g.sent{background:#F6FAF7;border-color:#D5E6DB}
+.g-top{display:flex;align-items:flex-start;gap:10px}
+.g-name{flex:1;min-width:0;font-weight:500;font-size:15.5px;word-break:break-word}
+.g-ph{display:block;font-weight:400;font-size:12px;color:var(--mut)}
+.badge{flex:none;font-size:11px;padding:4px 9px;border-radius:99px;background:var(--ac-s);color:var(--ac)}
+.g.sent .badge{background:#E1EFE6;color:var(--ok)}
+.g-del{flex:none;border:0;background:none;color:#B9B3AC;font-size:20px;line-height:1;padding:0 2px;cursor:pointer}
+.g-link{margin:8px 0 12px;font-size:12px;color:var(--mut);word-break:break-all}
+.g-act{display:flex;gap:8px}
+details{margin-top:16px}
+summary{cursor:pointer;font-size:13px;color:var(--mut);list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"✎ "}
+details textarea{margin-top:10px;min-height:280px;font-size:14px;line-height:1.5}
+.tools{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:#fff;font-size:13px;padding:10px 16px;border-radius:99px;transition:.25s;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Kirim Undangan</div>
+    <h1>Fahmi &amp; Dhila</h1>
+    <p class="sub">Senin, 21 Desember 2026</p>
+    <ol class="steps">
+      <li>Ketik nama tamu</li>
+      <li>Tekan <b>Tambah</b></li>
+      <li>Tekan <b>Kirim WA</b></li>
+    </ol>
+  </header>
+
+  <form class="card" id="add" autocomplete="off">
+    <div class="row">
+      <label for="nm">Nama tamu</label>
+      <textarea id="nm" rows="2" placeholder="Contoh: Bapak Ahmad &amp; Keluarga"></textarea>
+      <p class="hint">Banyak tamu sekaligus? Tulis satu nama per baris.</p>
+    </div>
+    <div class="row">
+      <label for="ph">Nomor WhatsApp <small>(boleh dikosongkan)</small></label>
+      <input id="ph" type="tel" inputmode="tel" placeholder="08xxxxxxxxxx">
+      <p class="hint">Kalau dikosongkan, nanti tinggal pilih kontaknya di WhatsApp.</p>
+    </div>
+    <button class="btn btn-main" type="submit">Tambah</button>
+  </form>
+
+  <div class="listhead"><h2>Daftar tamu</h2><span id="count"></span></div>
+  <div id="list"></div>
+
+  <details>
+    <summary>Ubah isi pesan WhatsApp</summary>
+    <textarea id="tpl"></textarea>
+    <p class="hint"><b>{link}</b> akan diganti link undangan khusus tamu itu, jangan dihapus. Kalau mau nama tamu muncul di pesan, tulis <b>{nama}</b>.</p>
+    <div class="tools"><button class="btn btn-ghost" type="button" id="tplReset">Kembalikan pesan awal</button></div>
+  </details>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const PATH = '/fahmi-21';
+const KEY = 'kirim-fahmi21';
+const DEFAULT_TPL = "Assalamu’alaikum Warahmatullahi Wabarakatuh.\n\nDengan memohon ridha Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk hadir di hari bahagia kami:\n\n*Fahmi & Dhila*\n\n💍 *Akad & Resepsi* · Senin, 21 Desember 2026\nKediaman Mempelai Wanita, Desa Sirap, Tanjungsiang, Subang\n\nInfo lengkap acara & lokasi:\n{link}\n\nDoa restu Bapak/Ibu/Saudara/i sangat berarti bagi kami.\n\nWassalamu’alaikum Warahmatullahi Wabarakatuh.";
+
+const $ = s => document.querySelector(s);
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+let guests = store.get(KEY, []);
+let tpl = store.get(KEY + '-tpl', DEFAULT_TPL);
+
+const linkFor = n => location.origin + PATH + '?to=' + encodeURIComponent(n.replace(/[-_+]/g, ' ')).replace(/%20/g, '+');
+const msgFor = g => tpl.split('{nama}').join(g.n).split('{link}').join(linkFor(g.n));
+const normPhone = p => { p = (p || '').replace(/\D/g, ''); if (p.startsWith('0')) p = '62' + p.slice(1); else if (p.startsWith('8')) p = '62' + p; return p; };
+const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 1800); }
+function save() { store.set(KEY, guests); }
+
+const IC_WA = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.7-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.6-.3z"/></svg>';
+const IC_CP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>';
+
+function render() {
+  const sent = guests.filter(g => g.s).length;
+  $('#count').textContent = guests.length ? `${sent} dari ${guests.length} sudah dikirim` : '';
+  if (!guests.length) { $('#list').innerHTML = '<div class="empty">Belum ada tamu. Tambahkan nama di atas.</div>'; return; }
+  $('#list').innerHTML = guests.map((g, i) => `
+    <div class="g${g.s ? ' sent' : ''}">
+      <div class="g-top">
+        <div class="g-name">${esc(g.n)}${g.p ? `<span class="g-ph">${esc(g.p)}</span>` : ''}</div>
+        <span class="badge">${g.s ? 'Terkirim ✓' : 'Belum'}</span>
+        <button class="g-del" type="button" data-del="${i}" aria-label="Hapus">×</button>
+      </div>
+      <div class="g-link">${esc(linkFor(g.n))}</div>
+      <div class="g-act">
+        <a class="btn btn-wa" data-wa="${i}" target="_blank" rel="noopener" href="https://wa.me/${normPhone(g.p)}?text=${encodeURIComponent(msgFor(g))}">${IC_WA}Kirim WA</a>
+        <button class="btn btn-ghost" type="button" data-cp="${i}">${IC_CP}Salin</button>
+      </div>
+    </div>`).join('');
+}
+
+async function copy(t) {
+  try { await navigator.clipboard.writeText(t); return true; }
+  catch (e) {
+    const a = document.createElement('textarea'); a.value = t; a.style.cssText = 'position:fixed;opacity:0';
+    document.body.appendChild(a); a.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (_) {}
+    a.remove(); return ok;
+  }
+}
+
+$('#add').addEventListener('submit', e => {
+  e.preventDefault();
+  const names = $('#nm').value.split('\n').map(s => s.trim().replace(/\s+/g, ' ')).filter(Boolean);
+  if (!names.length) { $('#nm').focus(); toast('Isi nama tamu dulu'); return; }
+  const p = names.length === 1 ? $('#ph').value.trim() : '';
+  names.forEach(n => guests.unshift({ n: n.slice(0, 60), p, s: false }));
+  save(); render();
+  $('#nm').value = ''; $('#ph').value = ''; $('#nm').focus();
+  toast(names.length > 1 ? `${names.length} tamu ditambahkan` : 'Tamu ditambahkan');
+});
+
+$('#list').addEventListener('click', async e => {
+  const wa = e.target.closest('[data-wa]'), cp = e.target.closest('[data-cp]'), del = e.target.closest('[data-del]');
+  if (wa) { guests[+wa.dataset.wa].s = true; save(); setTimeout(render, 300); }
+  if (cp) { const g = guests[+cp.dataset.cp]; if (await copy(msgFor(g))) { g.s = true; save(); render(); toast('Pesan disalin, tinggal tempel di chat'); } }
+  if (del) { const g = guests[+del.dataset.del]; if (confirm(`Hapus "${g.n}" dari daftar?`)) { guests.splice(+del.dataset.del, 1); save(); render(); } }
+});
+
+$('#tpl').value = tpl;
+$('#tpl').addEventListener('input', () => { tpl = $('#tpl').value; store.set(KEY + '-tpl', tpl); render(); });
+$('#tplReset').addEventListener('click', () => { tpl = DEFAULT_TPL; $('#tpl').value = tpl; store.set(KEY + '-tpl', tpl); render(); toast('Pesan dikembalikan'); });
+
+render();
+</script>
+</body>
+</html>
